@@ -1,0 +1,256 @@
+const animeMasterDB = [
+    {
+        id: "jjk-01",
+        title: "Jujutsu Kaisen",
+        dubType: "official", // official | fandub | remake
+        languages: ["Hindi", "Japanese"],
+        description: "Yuji Itadori, a kind-hearted teenager, joins the secret organization of Jujutsu Sorcerers to exorcise a powerful Curse named Ryomen Sukuna, of whom he becomes the host.",
+        bgPoster: "https://i.postimg.cc/fy1PC8rh/season-3.jpg",
+        logo: "https://i.postimg.cc/VL3XmBWf/Jujutsu-Kaisen-logo.png",
+        ageRating: "U/A 16+",
+        genres: ["Dark Fantasy", "Adventure", "Action"],
+        status: "Sub | Dub",
+        rating: "4.8",
+        votes: "61,283",
+        seasons: [
+            {
+                seasonName: "Season 1: Cursed Child",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "Ryomen Sukuna",
+                        thumb: "https://i.postimg.cc/hv3TtJNs/Screenshot-20260408-215503-Chrome.jpg",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi", type: "embed", url: "https://drive.google.com/file/d/1KHBj7r_L6ZnWxProguO3spf42g3f6xvm/preview" }
+                        ]
+                    },
+                    {
+                        epNum: 2,
+                        title: "For Myself",
+                        thumb: "https://i.postimg.cc/g0tfWpDX/Screenshot-20260408-225907-Chrome.jpg",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi", type: "embed", url: "https://drive.google.com/file/d/1IFFjvIfYnhgyjK1JEq7dxZ_fdYjmoX_C/preview" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: "yn-01",
+        title: "Your Name",
+        dubType: "official",
+        languages: ["Hindi", "Japanese"],
+        description: "Mitsuha, a high school girl living in a rural town, yearns for the fast-paced life of Tokyo. In the city, Taki is a busy student balancing his school and part-time job. One morning, they wake up to discover they have mysteriously swapped bodies.",
+        bgPoster: "https://i.postimg.cc/YCY5nw7v/e6380d94b9a72ddcec28e1fc883120fc.jpg",
+        logo: "https://i.postimg.cc/Tw7FLdjf/Your-name-movie-logo.png",
+        ageRating: "U/A 16+",
+        genres: ["Romance", "Adventure"],
+        status: "Sub | Dub",
+        rating: "4.9",
+        votes: "50,000",
+        seasons: [
+            {
+                seasonName: "Movie Collection",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "Your Name (Full Movie)",
+                        thumb: "https://i.postimg.cc/YCY5nw7v/e6380d94b9a72ddcec28e1fc883120fc.jpg",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi", type: "embed", url: "https://drive.google.com/file/d/1h8Kafvc7hmJrzXxPc6KiyNsa6yryRg9m/preview" },
+                            { quality: "720p", lang: "Hindi", type: "embed", url: "https://drive.google.com/file/d/1YImLyQYueQ77aY2gaTlSe8p1VyXRILzS/preview" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: "roi-01",
+        title: "The Ramparts of Ice",
+        dubType: "fandub",
+        languages: ["Hindi Fan Dub"],
+        description: "Koyuki Azato ek aisi ladki hai jo logon se door rehna pasand karti hai aur ek 'ice wall' bana kar rakhti hai. Par jab Minato, jo ki ek cheerful aur friendly ladka hai, uski life mein aata hai, toh wo baraf ki deewar dheere-dheere pighalne lagti hai. Ek emotional aur sweet high school romance ki kahani.",
+        bgPoster: "https://i.postimg.cc/bvTF6CwS/filters-quality(95)format(webp)-(2).jpg",
+        logo: "https://i.postimg.cc/PJd4MgCH/The-Ramparts-of-Ice-anime-logo.png",
+        ageRating: "U/A 13+",
+        genres: ["Romance", "Slice of Life", "High School"],
+        status: "Fan Dub",
+        rating: "4.7",
+        votes: "12,450",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "The Ice Wall",
+                        thumb: "https://i.postimg.cc/bvTF6CwS/filters-quality(95)format(webp)-(2).jpg",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi Fan Dub", type: "embed", url: "https://drive.google.com/file/d/1DahJ6fSbTUxBL9J6YIURCXY8Jch0lSEk/preview" }
+                        ]
+                    },
+                    {
+                        epNum: 2,
+                        title: "The First Crack",
+                        thumb: "https://i.postimg.cc/bvTF6CwS/filters-quality(95)format(webp)-(2).jpg",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi Fan Dub", type: "embed", url: "https://drive.google.com/file/d/1kMX-Rb3pBiiW01NoktXJpYp0DIm9RZeq/preview" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: "ranma-01",
+        title: "Ranma ½",
+        dubType: "official",
+        languages: ["Hindi", "Japanese"],
+        description: "Ranma Saotome ek martial artist hai jo Jusenkyo ke cursed springs mein girne ke baad thande paani se ladki aur garam paani se wapas ladka ban jata hai. Akane Tendo ke sath uski nok-jhok aur comedy se bhari kahani.",
+        bgPoster: "https://i.postimg.cc/HWQ33vvM/MV5BNGNk-Zj-Qy-ZGUt-M2Q1Mi00Zm-M0LTkx-NGUt-OTZi-MGRi-YTBk-MWYx-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg",
+        logo: "",
+        ageRating: "U/A 13+",
+        genres: ["Rom-Com", "Martial Arts", "Comedy"],
+        status: "Official Dub",
+        rating: "4.8",
+        votes: "18,900",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "Here's Ranma",
+                        thumb: "https://i.postimg.cc/HWQ33vvM/MV5BNGNk-Zj-Qy-ZGUt-M2Q1Mi00Zm-M0LTkx-NGUt-OTZi-MGRi-YTBk-MWYx-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi", type: "embed", url: "" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: "fmt-01",
+        title: "From Me to You (Kimi ni Todoke)",
+        dubType: "fandub",
+        languages: ["Hindi Fan Dub"],
+        description: "Sawako Kuronuma ko uske look ki wajah se sab Sadako samajh kar darte hain, par jab school ka sabse popular ladka Shota Kazehaya usse dosti karta hai toh uski zindagi badalne lagti hai.",
+        bgPoster: "https://i.postimg.cc/767vK1jx/You-and-I-Are-Polar-Opposites.webp",
+        logo: "",
+        ageRating: "U/A 13+",
+        genres: ["Romance", "High School", "Slice of Life"],
+        status: "Fan Dub",
+        rating: "4.9",
+        votes: "24,100",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "Prologue",
+                        thumb: "https://i.postimg.cc/767vK1jx/You-and-I-Are-Polar-Opposites.webp",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi Fan Dub", type: "embed", url: "" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: "cm-01",
+        title: "Chainsaw Man",
+        dubType: "official",
+        languages: ["Hindi", "Japanese"],
+        description: "Denji apne devil pet Pochita ke saath merge hokar Chainsaw Man banta hai aur Public Safety Devil Hunters ke liye khatarnak devils ka shikar karta hai.",
+        bgPoster: "https://i.postimg.cc/jjyk4k5F/ems-c-HJk-LWVtcy1hc3Nld-HMvd-HZz-ZWFzb24v-MDBm-ODc2YTEt-Y2Y5Ny00NWJk-LTli-MTEt-MTY3Nj-E5MWIy-M2Zl-Ln.png",
+        logo: "https://i.postimg.cc/hG8pdzy3/Chainsaw-Man-English-anime-logo-svg.png",
+        ageRating: "A 18+",
+        genres: ["Dark Fantasy", "Action", "Supernatural"],
+        status: "Sub | Dub",
+        rating: "4.8",
+        votes: "45,300",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "Dog & Chainsaw",
+                        thumb: "https://i.postimg.cc/jjyk4k5F/ems-c-HJk-LWVtcy1hc3Nld-HMvd-HZz-ZWFzb24v-MDBm-ODc2YTEt-Y2Y5Ny00NWJk-LTli-MTEt-MTY3Nj-E5MWIy-M2Zl-Ln.png",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi", type: "embed", url: "" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: "ashhfir-01",
+        title: "Alya Sometimes Hides Her Feelings in Russian",
+        dubType: "official",
+        languages: ["Hindi", "Japanese"],
+        description: "Alisa Mikhailovna Kujou apne classmate Masachika Kuze ke saamne aksar Russian mein flirtatious baatein bolti hai, bina yeh jaane ki Kuze ko Russian samajh aati hai!",
+        bgPoster: "https://i.postimg.cc/PJWz9N9P/1000299710.jpg",
+        logo: "https://i.postimg.cc/q7Ws78dm/6DEFMUi-KUGtd1cwj-Hkcg-MDzo-Ds9.png",
+        ageRating: "U/A 13+",
+        genres: ["Rom-Com", "High School"],
+        status: "Official Dub",
+        rating: "4.8",
+        votes: "19,600",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "Alya Hides Her Feelings in Russian",
+                        thumb: "https://i.postimg.cc/PJWz9N9P/1000299710.jpg",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi", type: "embed", url: "" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+    id: "ranma-old-01",
+    title: "Ranma ½ (1989 Classic)",
+    dubType: "fandub",
+    languages: ["Hindi Fan Dub"],
+    description: "Classic 1989 Ranma ½ adventure with Hindi Fan Dub — Ranma Saotome ki martial arts aur comedy se bhari kahani.",
+    bgPoster: "https://i.postimg.cc/kgcYM54Q/images.jpg",
+    logo: "https://i.postimg.cc/xd850yBQ/images.png",
+    ageRating: "18+",
+    genres: ["Rom-Com", "Martial Arts", "Comedy"],
+    status: "Fan Dub",
+    rating: "4.8",
+    votes: "1,050",
+    seasons: [
+        {
+            seasonName: "Season 1",
+            episodes: [
+                {
+                    epNum: 1,
+                    title: "Episode 1 (Hindi Fan Dub)",
+                    thumb: "https://i.postimg.cc/bJBN78kS/Screenshot-20261129-144417-Video-Player.jpg",
+                    sources: [
+                        {
+                            quality: "1080p",
+                            lang: "Hindi Fan Dub",
+                            type: "embed",
+                            url: "https://drive.google.com/file/d/1soTrTNTIBOWoNMYqvt_c5QaERDRzLryu/view?usp=drivesdk"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+];;

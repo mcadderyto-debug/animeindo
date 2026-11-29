@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AnimeIndo — Anime Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #06070d;
+            --bg-card: rgba(18, 22, 38, 0.78);
+            --glass-border: rgba(130, 170, 255, 0.18);
+            --cyan: #38bdf8;
+            --violet: #a855f7;
+            --gold: #fbbf24;
+            --emerald: #34d399;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px 0;
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 18% 8%, rgba(168, 85, 247, 0.18), transparent 42%),
+                radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.15), transparent 45%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- BACK TO HOME BUTTON --- */
+        .back-home-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 60;
+            height: 40px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: rgba(10, 14, 26, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(130, 170, 255, 0.28);
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+        }
+
+        .back-home-btn i {
+            color: var(--cyan);
+        }
+
+        /* --- HERO POSTER --- */
+        .poster-hero {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            overflow: hidden;
+            background: #0d1222;
+        }
+
+        .poster-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .poster-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(6, 7, 13, 0.28) 0%,
+                rgba(6, 7, 13, 0.55) 55%,
+                var(--bg-deep) 100%
+            );
+        }
+
+        /* --- MAIN INFO CONTAINER --- */
+        .details-wrap {
+            padding: 0 16px;
+            margin-top: -28px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .anime-main-title {
+            margin: 0 0 8px 0;
+            font-family: 'Cinzel', serif;
+            font-size: 25px;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: 0.4px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+        }
+
+        .counts-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .count-chip {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .count-chip i {
+            color: var(--cyan);
+        }
+
+        /* --- DUB TYPE & LANGUAGES CARD --- */
+        .dub-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dub-info-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dub-badge {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dub-official {
+            background: rgba(251, 191, 36, 0.18);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+        }
+
+        .dub-fandub {
+            background: rgba(168, 85, 247, 0.22);
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, 0.5);
+        }
+
+        .dub-remake {
+            background: rgba(52, 211, 153, 0.2);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .age-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #f8fafc;
+        }
+
+        .lang-line {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .lang-line strong {
+            color: #f1f5f9;
+        }
+
+        /* --- RATING & INTERACTIVE RATE BOX --- */
+        .rating-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rating-score-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating-big {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .rating-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .rate-interactive {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .rate-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--cyan);
+        }
+
+        .star-picker {
+            display: flex;
+            gap: 6px;
+        }
+
+        .star-btn {
+            background: none;
+            border: none;
+            padding: 2px;
+            font-size: 18px;
+            color: #334155;
+            cursor: pointer;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .star-btn.active {
+            color: var(--gold);
+            filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.45));
+        }
+
+        .star-btn:active {
+            transform: scale(1.2);
+        }
+
+        /* --- ACTION BUTTONS --- */
+        .action-bar {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .btn-primary-watch {
+            background: linear-gradient(135deg, var(--cyan), var(--violet));
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-weight: 800;
+            font-size: 13px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+        }
+
+        .btn-secondary-act {
+            background: var(--bg-card);
+            color: #f8fafc;
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 12px 10px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* --- SYNOPSIS & GENRES --- */
+        .synopsis-box {
+            background: rgba(15, 20, 36, 0.55);
+            border: 1px solid rgba(130, 170, 255, 0.12);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+        }
+
+        .synopsis-text {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+
+        .genre-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .genre-chip {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        /* --- SEASON SWITCHER --- */
+        .section-heading {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-heading .bar {
+            width: 4px;
+            height: 16px;
+            border-radius: 99px;
+            background: linear-gradient(180deg, var(--cyan), var(--violet));
+        }
+
+        .season-switcher {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+
+        .season-switcher::-webkit-scrollbar {
+            display: none;
+        }
+
+        .season-pill {
+            flex: 0 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .season-pill.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.25));
+            border-color: var(--cyan);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+        }
+
+        /* --- EPISODE CARDS --- */
+        .episodes-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ep-item-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 8px;
+            text-decoration: none;
+            color: #fff;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .ep-item-card:active {
+            transform: scale(0.98);
+            border-color: var(--cyan);
+        }
+
+        .ep-thumb-box {
+            position: relative;
+            width: 124px;
+            min-width: 124px;
+            height: 74px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0b0f1c;
+        }
+
+        .ep-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ep-play-badge {
+            position: absolute;
+            inset: 0;
+            background: rgba(6, 7, 13, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: #fff;
+        }
+
+        .ep-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ep-season-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(168, 85, 247, 0.2);
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            margin-bottom: 4px;
+        }
+
+        .ep-name {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ep-sub-meta {
+            margin-top: 3px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* --- BOTTOM SHEET FOR MY LIST --- */
+        .bottom-sheet {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: flex-end;
+        }
+
+        .bottom-sheet.open {
+            display: flex;
+        }
+
+        .sheet-panel {
+            width: 100%;
+            background: #0f1424;
+            border-top: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 22px 22px 0 0;
+            padding: 20px 16px 28px;
+        }
+
+        .sheet-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .sheet-option i {
+            color: var(--cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="home.html" class="back-home-btn">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+
+    <div class="poster-hero">
+        <img id="heroPoster" src="" alt="Anime Poster">
+        <div class="poster-scrim"></div>
+    </div>
+
+    <main class="details-wrap">
+        <h1 class="anime-main-title" id="animeTitle">Loading Anime...</h1>
+
+        <div class="counts-row">
+            <div class="count-chip" id="totalSeasonsChip">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>0 Seasons</span>
+            </div>
+            <div class="count-chip" id="totalEpisodesChip">
+                <i class="fa-solid fa-film"></i>
+                <span>0 Episodes</span>
+            </div>
+        </div>
+
+        <!-- DUB TYPE & AVAILABLE LANGUAGES -->
+        <div class="dub-info-card">
+            <div class="dub-info-top">
+                <div id="dubBadgeSlot"></div>
+                <span class="age-pill" id="agePill">U/A 13+</span>
+            </div>
+            <div class="lang-line">
+                <i class="fa-solid fa-language" style="color:var(--cyan);"></i>
+                <span><strong>Languages:</strong> <span id="languagesText">Hindi</span></span>
+            </div>
+        </div>
+
+        <!-- RATING & RATE OPTION -->
+        <div class="rating-card">
+            <div class="rating-score-box">
+                <span class="rating-big" id="avgRatingText">4.8</span>
+                <div>
+                    <div style="font-size:12px;font-weight:700;">Anime Rating</div>
+                    <div class="rating-sub" id="votesText">Votes: 0</div>
+                </div>
+            </div>
+            <div class="rate-interactive">
+                <span class="rate-label" id="rateStatusLabel">Rate This Anime</span>
+                <div class="star-picker" id="starPicker">
+                    <button type="button" class="star-btn" data-val="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn" data-val="2" aria-label="2 star"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn" data-val="3" aria-label="3 star"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn" data-val="4" aria-label="4 star"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn" data-val="5" aria-label="5 star"><i class="fa-solid fa-star"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="action-bar">
+            <a href="#" id="quickWatchBtn" class="btn-primary-watch">
+                <i class="fa-solid fa-play"></i>
+                <span>Watch Ep 1</span>
+            </a>
+            <button type="button" class="btn-secondary-act" onclick="toggleSheet(true)">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>My List</span>
+            </button>
+            <button type="button" class="btn-secondary-act" onclick="shareAnime()">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Share</span>
+            </button>
+        </div>
+
+        <!-- SYNOPSIS & GENRES -->
+        <div class="synopsis-box">
+            <p class="synopsis-text" id="synopsisText"></p>
+            <div class="genre-tags" id="genreTags"></div>
+        </div>
+
+        <!-- SEASONS SWITCHER (S1, S2...) -->
+        <h2 class="section-heading"><span class="bar"></span>Seasons</h2>
+        <div class="season-switcher" id="seasonSwitcher"></div>
+
+        <!-- EPISODES LIST -->
+        <h2 class="section-heading"><span class="bar"></span>Episodes</h2>
+        <div class="episodes-stack" id="episodesList"></div>
+    </main>
+
+    <!-- MY LIST BOTTOM SHEET -->
+    <div class="bottom-sheet" id="listSheet" onclick="toggleSheet(false)">
+        <div class="sheet-panel" onclick="event.stopPropagation()">
+            <h3 style="margin:0 0 14px 0;font-size:15px;">Save to List</h3>
+            <div id="folderOptions"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="anime.js"></script>
+    <script>
+        const FALLBACK_POSTER = "https://i.postimg.cc/fy1PC8rh/season-3.jpg";
+        const params = new URLSearchParams(window.location.search);
+        const animeId = params.get("id");
+
+        let animeObj = null;
+        let seasonsData = [];
+        let activeSeasonIndex = 0;
+
+        function getDubType(id, fallbackFromDB) {
+            if (typeof animeIndoData !== "undefined" && Array.isArray(animeIndoData.allAnimes)) {
+                const found = animeIndoData.allAnimes.find(x => x.id === id);
+                if (found && found.dubType) return found.dubType;
+            }
+            return fallbackFromDB || "official";
+        }
+
+        function renderDubBadge(dubType) {
+            const slot = document.getElementById("dubBadgeSlot");
+            if (dubType === "fandub") {
+                slot.innerHTML = `<span class="dub-badge dub-fandub"><i class="fa-solid fa-microphone-lines"></i> Fan Dub</span>`;
+            } else if (dubType === "remake") {
+                slot.innerHTML = `<span class="dub-badge dub-remake"><i class="fa-solid fa-rotate"></i> Remake Dub</span>`;
+            } else {
+                slot.innerHTML = `<span class="dub-badge dub-official"><i class="fa-solid fa-crown"></i> Official Dub</span>`;
+            }
+        }
+
+        function detectLanguages(dbEntry, homeEntry) {
+            const langs = new Set();
+            if (dbEntry && Array.isArray(dbEntry.seasons)) {
+                dbEntry.seasons.forEach(s => {
+                    (s.episodes || []).forEach(ep => {
+                        (ep.sources || []).forEach(src => {
+                            if (src.lang) langs.add(src.lang);
+                        });
+                    });
+                });
+            }
+            if (!langs.size && dbEntry && dbEntry.status) {
+                dbEntry.status.split("|").map(x => x.trim()).filter(Boolean).forEach(x => langs.add(x));
+            }
+            if (!langs.size) {
+                const dType = getDubType(animeId, homeEntry && homeEntry.dubType);
+                langs.add(dType === "official" ? "Hindi / Japanese" : "Hindi Dub");
+            }
+            return Array.from(langs).join(" • ");
+        }
+
+        function buildSeasonsList(dbEntry, homeEntry) {
+            if (dbEntry && Array.isArray(dbEntry.seasons) && dbEntry.seasons.length > 0) {
+                return dbEntry.seasons.map((s, idx) => ({
+                    code: `S${idx + 1}`,
+                    name: s.seasonName || `Season ${idx + 1}`,
+                    episodes: Array.isArray(s.episodes) ? s.episodes : []
+                }));
+            }
+            // Fallback if anime is only in data.js so far
+            const poster = (dbEntry && dbEntry.bgPoster) || (homeEntry && homeEntry.poster) || FALLBACK_POSTER;
+            return [
+                {
+                    code: "S1",
+                    name: "Season 1",
+                    episodes: [
+                        {
+                            epNum: 1,
+                            title: `${(dbEntry && dbEntry.title) || (homeEntry && homeEntry.title) || "Anime"} — Episode 1`,
+                            thumb: poster,
+                            sources: []
+                        }
+                    ]
+                }
+            ];
+        }
+
+        function initPage() {
+            const dbEntry = (typeof animeMasterDB !== "undefined")
+                ? animeMasterDB.find(a => a.id === animeId)
+                : null;
+            const homeEntry = (typeof animeIndoData !== "undefined" && Array.isArray(animeIndoData.allAnimes))
+                ? animeIndoData.allAnimes.find(a => a.id === animeId)
+                : null;
+
+            if (!dbEntry && !homeEntry) {
+                document.querySelector(".details-wrap").innerHTML = `
+                    <div style="text-align:center;padding:60px 16px;">
+                        <h2 style="margin:0 0 10px;">Anime Not Found</h2>
+                        <p style="color:#94a3b8;font-size:13px;">ID "${animeId || ""}" database mein nahi mila.</p>
+                        <a href="home.html" class="btn-primary-watch" style="display:inline-flex;margin-top:12px;">Back to Home</a>
+                    </div>
+                `;
+                return;
+            }
+
+            animeObj = {
+                id: animeId,
+                title: (dbEntry && dbEntry.title) || homeEntry.title,
+                description: (dbEntry && dbEntry.description) || "Fantasy dub collection on AnimeIndo.",
+                poster: (dbEntry && dbEntry.bgPoster) || homeEntry.poster || FALLBACK_POSTER,
+                ageRating: (dbEntry && dbEntry.ageRating) || "U/A 13+",
+                genres: (dbEntry && dbEntry.genres) || (homeEntry && homeEntry.genres) || ["Anime"],
+                rating: (dbEntry && dbEntry.rating) || "4.7",
+                votes: (dbEntry && dbEntry.votes) || "1,250",
+                dubType: getDubType(animeId, homeEntry && homeEntry.dubType),
+                languages: detectLanguages(dbEntry, homeEntry)
+            };
+
+            document.title = `${animeObj.title} — AnimeIndo`;
+            document.getElementById("heroPoster").src = animeObj.poster;
+            document.getElementById("heroPoster").onerror = function () { this.src = FALLBACK_POSTER; };
+            document.getElementById("animeTitle").innerText = animeObj.title;
+            document.getElementById("agePill").innerText = animeObj.ageRating;
+            document.getElementById("languagesText").innerText = animeObj.languages;
+            document.getElementById("avgRatingText").innerText = animeObj.rating;
+            document.getElementById("votesText").innerText = `Votes: ${animeObj.votes}`;
+            document.getElementById("synopsisText").innerText = animeObj.description;
+
+            renderDubBadge(animeObj.dubType);
+            renderGenres(animeObj.genres);
+
+            seasonsData = buildSeasonsList(dbEntry, homeEntry);
+            const totalEpisodes = seasonsData.reduce((sum, s) => sum + s.episodes.length, 0);
+
+            document.getElementById("totalSeasonsChip").innerHTML =
+                `<i class="fa-solid fa-layer-group"></i><span>${seasonsData.length} ${seasonsData.length === 1 ? "Season" : "Seasons"}</span>`;
+            document.getElementById("totalEpisodesChip").innerHTML =
+                `<i class="fa-solid fa-film"></i><span>${totalEpisodes} ${totalEpisodes === 1 ? "Episode" : "Episodes"}</span>`;
+
+            const firstEp = seasonsData[0] && seasonsData[0].episodes[0];
+            const watchBtn = document.getElementById("quickWatchBtn");
+            if (firstEp) {
+                watchBtn.href = `stream.html?id=${encodeURIComponent(animeObj.id)}&ep=${encodeURIComponent(firstEp.epNum)}`;
+            } else {
+                watchBtn.style.opacity = "0.5";
+                watchBtn.removeAttribute("href");
+            }
+
+            setupStarRating();
+            renderSeasonSwitcher();
+            renderEpisodesForSeason(0);
+            renderFolderOptions();
+        }
+
+        function renderGenres(genres) {
+            const box = document.getElementById("genreTags");
+            box.innerHTML = (genres || []).map(g => `<span class="genre-chip">${g}</span>`).join("");
+        }
+
+        function setupStarRating() {
+            const savedRatings = JSON.parse(localStorage.getItem("animeIndoUserRatings") || "{}");
+            const currentUserStar = Number(savedRatings[animeObj.id] || 0);
+            const statusLabel = document.getElementById("rateStatusLabel");
+            const buttons = document.querySelectorAll("#starPicker .star-btn");
+
+            function paintStars(activeCount) {
+                buttons.forEach(btn => {
+                    const val = Number(btn.dataset.val);
+                    btn.classList.toggle("active", val <= activeCount);
+                });
+            }
+
+            paintStars(currentUserStar);
+            if (currentUserStar > 0) {
+                statusLabel.innerText = `You Rated: ${currentUserStar} / 5 ★`;
+            }
+
+            buttons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const chosen = Number(btn.dataset.val);
+                    const updated = JSON.parse(localStorage.getItem("animeIndoUserRatings") || "{}");
+                    updated[animeObj.id] = chosen;
+                    localStorage.setItem("animeIndoUserRatings", JSON.stringify(updated));
+                    paintStars(chosen);
+                    statusLabel.innerText = `Rated ${chosen} / 5 ★ Saved!`;
+                });
+            });
+        }
+
+        function renderSeasonSwitcher() {
+            const switcher = document.getElementById("seasonSwitcher");
+            switcher.innerHTML = "";
+
+            seasonsData.forEach((season, idx) => {
+                const pill = document.createElement("button");
+                pill.type = "button";
+                pill.className = idx === activeSeasonIndex ? "season-pill active" : "season-pill";
+                pill.innerText = `${season.code} • ${season.name}`;
+                pill.onclick = () => {
+                    activeSeasonIndex = idx;
+                    renderSeasonSwitcher();
+                    renderEpisodesForSeason(idx);
+                };
+                switcher.appendChild(pill);
+            });
+        }
+
+        function renderEpisodesForSeason(sIdx) {
+            const listEl = document.getElementById("episodesList");
+            const season = seasonsData[sIdx];
+            if (!season || !season.episodes.length) {
+                listEl.innerHTML = `<p style="color:#94a3b8;font-size:13px;">Is season mein abhi episodes add nahi hue hain.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = season.episodes.map(ep => {
+                const thumb = ep.thumb || animeObj.poster || FALLBACK_POSTER;
+                const epLabel = isNaN(ep.epNum) ? ep.epNum : `EP ${ep.epNum}`;
+                return `
+                    <a href="stream.html?id=${encodeURIComponent(animeObj.id)}&ep=${encodeURIComponent(ep.epNum)}" class="ep-item-card">
+                        <div class="ep-thumb-box">
+                            <img src="${thumb}" alt="${ep.title}" loading="lazy" onerror="this.src='${FALLBACK_POSTER}'">
+                            <div class="ep-play-badge"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="ep-meta">
+                            <span class="ep-season-tag">${season.code} • ${epLabel}</span>
+                            <h3 class="ep-name">${ep.title}</h3>
+                            <div class="ep-sub-meta">${season.name} • ${animeObj.languages}</div>
+                        </div>
+                    </a>
+                `;
+            }).join("");
+        }
+
+        function toggleSheet(show) {
+            document.getElementById("listSheet").classList.toggle("open", show);
+        }
+
+        function renderFolderOptions() {
+            const container = document.getElementById("folderOptions");
+            const customLists = JSON.parse(localStorage.getItem("animeCustomLists") || "[]");
+            let html = `<div class="sheet-option" onclick="saveToFolder('Watch List')"><i class="fa-solid fa-list-check"></i><span>Watch List</span></div>`;
+            customLists.forEach(l => {
+                html += `<div class="sheet-option" onclick="saveToFolder('${l.name.replace(/'/g, "\\'")}')"><i class="fa-solid fa-folder"></i><span>${l.name}</span></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function saveToFolder(folderName) {
+            if (!animeObj) return;
+            const item = { id: animeObj.id, title: animeObj.title, poster: animeObj.poster };
+
+            if (folderName === "Watch List") {
+                const list = JSON.parse(localStorage.getItem("animeList") || "[]");
+                if (!list.some(x => x.id === item.id)) {
+                    list.push(item);
+                    localStorage.setItem("animeList", JSON.stringify(list));
+                    alert("Watch List mein save ho gaya!");
+                } else {
+                    alert("Pehle se Watch List mein hai!");
+                }
+            } else {
+                const customLists = JSON.parse(localStorage.getItem("animeCustomLists") || "[]");
+                const folder = customLists.find(f => f.name === folderName);
+                if (folder) {
+                    if (!folder.items.some(x => x.id === item.id)) {
+                        folder.items.push(item);
+                        localStorage.setItem("animeCustomLists", JSON.stringify(customLists));
+                        alert(`${folderName} mein save ho gaya!`);
+                    } else {
+                        alert("Pehle se is folder mein hai!");
+                    }
+                }
+            }
+            toggleSheet(false);
+        }
+
+        function shareAnime() {
+            if (!animeObj) return;
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({ title: animeObj.title, url });
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(url);
+                alert("Link copy ho gaya!");
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", initPage);
+    </script>
+</body>
+</html>

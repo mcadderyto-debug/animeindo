@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AnimeIndo — Browse All & Genres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #06070d;
+            --bg-card: rgba(18, 22, 38, 0.82);
+            --glass-border: rgba(130, 170, 255, 0.18);
+            --cyan: #38bdf8;
+            --violet: #a855f7;
+            --gold: #fbbf24;
+            --emerald: #34d399;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding-bottom: 96px;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- CLASSIC ANIMATED FANTASY BACKGROUND --- */
+        .animated-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.18), transparent 45%),
+                        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.16), transparent 45%),
+                        linear-gradient(180deg, #06070d 0%, #090c18 55%, #05060b 100%);
+        }
+
+        .aura-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.45;
+            animation: driftAura 14s ease-in-out infinite alternate;
+        }
+
+        .aura-1 {
+            width: 260px;
+            height: 260px;
+            top: -40px;
+            left: -50px;
+            background: rgba(168, 85, 247, 0.35);
+        }
+
+        .aura-2 {
+            width: 300px;
+            height: 300px;
+            top: 28%;
+            right: -80px;
+            background: rgba(56, 189, 248, 0.28);
+            animation-duration: 18s;
+        }
+
+        .aura-3 {
+            width: 240px;
+            height: 240px;
+            bottom: 8%;
+            left: 15%;
+            background: rgba(251, 191, 36, 0.14);
+            animation-duration: 16s;
+        }
+
+        .starfield-layer {
+            position: absolute;
+            inset: -20%;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 38% 64%, rgba(56, 189, 248, 0.75), transparent),
+                radial-gradient(1.5px 1.5px at 74% 18%, rgba(251, 191, 36, 0.7), transparent),
+                radial-gradient(2px 2px at 86% 72%, rgba(168, 85, 247, 0.75), transparent),
+                radial-gradient(1px 1px at 55% 40%, rgba(255, 255, 255, 0.55), transparent),
+                radial-gradient(1.5px 1.5px at 24% 85%, rgba(255, 255, 255, 0.5), transparent);
+            animation: slowSkyPan 26s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes driftAura {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, 34px) scale(1.12); }
+        }
+
+        @keyframes slowSkyPan {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-24px, -28px, 0); }
+        }
+
+        /* --- HEADER --- */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            padding: 13px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(6, 7, 13, 0.78);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--violet), var(--cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+        }
+
+        .brand-title {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+        }
+
+        .count-pill {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--gold);
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        /* --- SEARCH & DUB FILTER --- */
+        .controls-wrap {
+            padding: 14px 16px 6px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 10px 13px;
+            margin-bottom: 10px;
+        }
+
+        .search-box i {
+            color: var(--cyan);
+            font-size: 14px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .dub-tabs {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 6px;
+        }
+
+        .dub-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dub-tab {
+            flex: 0 0 auto;
+            background: rgba(15, 20, 36, 0.75);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .dub-tab.active {
+            background: rgba(168, 85, 247, 0.24);
+            border-color: var(--violet);
+            color: #fff;
+        }
+
+        /* --- GENRES BAR AT TOP --- */
+        .genres-section {
+            padding: 8px 16px 14px;
+        }
+
+        .genres-heading {
+            margin: 0 0 9px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .genre-chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+        }
+
+        .genre-chips::-webkit-scrollbar {
+            display: none;
+        }
+
+        .genre-chip {
+            flex: 0 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: #e2e8f0;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .genre-chip.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28));
+            border-color: var(--cyan);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.28);
+        }
+
+        /* --- ANIME GRID --- */
+        .grid-section {
+            padding: 4px 16px 16px;
+        }
+
+        .section-sub {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .section-sub h2 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .section-sub span {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px;
+        }
+
+        .anime-card {
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .poster-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            border-radius: 13px;
+            overflow: hidden;
+            background: #101526;
+            border: 1px solid var(--glass-border);
+        }
+
+        .poster-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .badge-top-left {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 5px;
+            backdrop-filter: blur(6px);
+        }
+
+        .b-official {
+            background: rgba(251, 191, 36, 0.25);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.5);
+        }
+
+        .b-fandub {
+            background: rgba(168, 85, 247, 0.3);
+            color: #f3e8ff;
+            border: 1px solid rgba(168, 85, 247, 0.55);
+        }
+
+        .b-remake {
+            background: rgba(52, 211, 153, 0.25);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.5);
+        }
+
+        .ep-pill-bot {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            font-size: 9px;
+            font-weight: 800;
+            background: rgba(6, 7, 13, 0.82);
+            color: #f8fafc;
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-genre {
+            font-size: 10px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 44px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* --- BOTTOM GLASS NAV --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 14px;
+            right: 14px;
+            z-index: 40;
+            height: 62px;
+            border-radius: 20px;
+            background: rgba(12, 16, 30, 0.86);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .nav-item i {
+            font-size: 16px;
+        }
+
+        .nav-item.active {
+            color: var(--cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CLASSIC ANIMATED FANTASY BACKGROUND -->
+    <div class="animated-bg" aria-hidden="true">
+        <div class="aura-orb aura-1"></div>
+        <div class="aura-orb aura-2"></div>
+        <div class="aura-orb aura-3"></div>
+        <div class="starfield-layer"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="top-bar">
+        <a href="home.html" class="brand-wrap">
+            <div class="brand-icon"><i class="fa-solid fa-compass"></i></div>
+            <span class="brand-title">BROWSE ALL</span>
+        </a>
+        <span class="count-pill" id="totalCountPill">0 Animes</span>
+    </header>
+
+    <!-- SEARCH + DUB FILTER -->
+    <div class="controls-wrap">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search uploaded anime or genre...">
+        </div>
+        <div class="dub-tabs" id="dubTabs">
+            <button type="button" class="dub-tab active" data-dub="all">All Dubs</button>
+            <button type="button" class="dub-tab" data-dub="official">Official</button>
+            <button type="button" class="dub-tab" data-dub="fandub">Fan Dub</button>
+            <button type="button" class="dub-tab" data-dub="remake">Remake</button>
+        </div>
+    </div>
+
+    <!-- TOP GENRE SELECTOR -->
+    <section class="genres-section">
+        <p class="genres-heading"><i class="fa-solid fa-wand-sparkles"></i> Select Genre</p>
+        <div class="genre-chips" id="genreChips"></div>
+    </section>
+
+    <!-- ALL UPLOADED ANIMES GRID -->
+    <main class="grid-section">
+        <div class="section-sub">
+            <h2 id="activeHeading">All Uploaded Animes</h2>
+            <span id="resultCount">0 shown</span>
+        </div>
+        <div class="anime-grid" id="animeGrid"></div>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="browse.html" class="nav-item active">
+            <i class="fa-solid fa-compass"></i>
+            <span>Browse</span>
+        </a>
+        <a href="dub.html" class="nav-item">
+            <i class="fa-solid fa-microphone-lines"></i>
+            <span>Dub</span>
+        </a>
+        <a href="browse.html#searchInput" class="nav-item" onclick="document.getElementById('searchInput').focus()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
+        </a>
+    </nav>
+
+    <script src="data.js"></script>
+    <script src="anime.js"></script>
+    <script>
+        const FALLBACK_POSTER = "https://i.postimg.cc/kgcYM54Q/images.jpg";
+
+        let allItems = [];
+        let selectedGenre = "All";
+        let selectedDub = "all";
+        let searchQuery = "";
+
+        function normalizeDub(raw) {
+            const val = String(raw || "").toLowerCase().trim();
+            if (val.includes("fan")) return "fandub";
+            if (val.includes("remake")) return "remake";
+            return "official";
+        }
+
+        function getBadgeHtml(dubType) {
+            if (dubType === "fandub") {
+                return `<span class="badge-top-left b-fandub">Fan Dub</span>`;
+            }
+            if (dubType === "remake") {
+                return `<span class="badge-top-left b-remake">Remake</span>`;
+            }
+            return `<span class="badge-top-left b-official">Official</span>`;
+        }
+
+        function buildMasterList() {
+            const map = new Map();
+
+            if (typeof animeIndoData !== "undefined" && Array.isArray(animeIndoData.allAnimes)) {
+                animeIndoData.allAnimes.forEach(item => {
+                    if (!item || !item.id) return;
+                    map.set(item.id, {
+                        id: item.id,
+                        title: item.title || item.id,
+                        poster: item.poster || FALLBACK_POSTER,
+                        episodes: item.episodes || "",
+                        dubType: normalizeDub(item.dubType),
+                        genres: Array.isArray(item.genres) ? item.genres : []
+                    });
+                });
+            }
+
+            if (typeof animeMasterDB !== "undefined" && Array.isArray(animeMasterDB)) {
+                animeMasterDB.forEach(dbItem => {
+                    if (!dbItem || !dbItem.id) return;
+                    const existing = map.get(dbItem.id) || {};
+                    const totalEps = Array.isArray(dbItem.seasons)
+                        ? dbItem.seasons.reduce((acc, s) => acc + (Array.isArray(s.episodes) ? s.episodes.length : 0), 0)
+                        : 0;
+
+                    map.set(dbItem.id, {
+                        id: dbItem.id,
+                        title: dbItem.title || existing.title || dbItem.id,
+                        poster: existing.poster || dbItem.bgPoster || FALLBACK_POSTER,
+                        episodes: existing.episodes || (totalEps > 0 ? `EP ${totalEps}` : ""),
+                        dubType: normalizeDub(existing.dubType || dbItem.dubType),
+                        genres: (Array.isArray(dbItem.genres) && dbItem.genres.length)
+                            ? dbItem.genres
+                            : (existing.genres || [])
+                    });
+                });
+            }
+
+            return Array.from(map.values());
+        }
+
+        function renderGenreChips() {
+            const genreSet = new Set();
+            allItems.forEach(anime => {
+                if (Array.isArray(anime.genres)) {
+                    anime.genres.forEach(g => {
+                        if (g && String(g).trim()) genreSet.add(String(g).trim());
+                    });
+                }
+            });
+
+            const genres = ["All", ...Array.from(genreSet).sort((a, b) => a.localeCompare(b))];
+            const container = document.getElementById("genreChips");
+            container.innerHTML = "";
+
+            genres.forEach(genre => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "genre-chip" + (genre === selectedGenre ? " active" : "");
+                btn.innerText = genre;
+                btn.onclick = () => {
+                    selectedGenre = genre;
+                    document.querySelectorAll(".genre-chip").forEach(el => {
+                        el.classList.toggle("active", el.innerText === selectedGenre);
+                    });
+                    renderGrid();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderGrid() {
+            const q = searchQuery.trim().toLowerCase();
+
+            const filtered = allItems.filter(anime => {
+                const matchGenre = selectedGenre === "All" ||
+                    (Array.isArray(anime.genres) && anime.genres.some(g => String(g).toLowerCase() === selectedGenre.toLowerCase()));
+
+                const matchDub = selectedDub === "all" || anime.dubType === selectedDub;
+
+                const matchSearch = !q ||
+                    String(anime.title).toLowerCase().includes(q) ||
+                    (Array.isArray(anime.genres) && anime.genres.some(g => String(g).toLowerCase().includes(q)));
+
+                return matchGenre && matchDub && matchSearch;
+            });
+
+            document.getElementById("activeHeading").innerText =
+                selectedGenre === "All" ? "All Uploaded Animes" : `${selectedGenre} Animes`;
+            document.getElementById("resultCount").innerText = `${filtered.length} shown`;
+
+            const grid = document.getElementById("animeGrid");
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <p style="margin:0 0 6px;font-weight:800;color:#f8fafc;">Koi anime nahi mila</p>
+                        <span>Dusra genre ya search word try kar.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(anime => {
+                const genreText = Array.isArray(anime.genres) && anime.genres.length
+                    ? anime.genres.join(" • ")
+                    : "Anime";
+                return `
+                    <a href="anime.html?id=${encodeURIComponent(anime.id)}" class="anime-card">
+                        <div class="poster-wrap">
+                            <img src="${anime.poster || FALLBACK_POSTER}" alt="${anime.title}" loading="lazy">
+                            ${getBadgeHtml(anime.dubType)}
+                            ${anime.episodes ? `<span class="ep-pill-bot">${anime.episodes}</span>` : ""}
+                        </div>
+                        <h3 class="card-title">${anime.title}</h3>
+                        <span class="card-genre">${genreText}</span>
+                    </a>
+                `;
+            }).join("");
+        }
+
+        function initBrowse() {
+            allItems = buildMasterList();
+            document.getElementById("totalCountPill").innerText = `${allItems.length} Animes`;
+
+            renderGenreChips();
+            renderGrid();
+
+            document.getElementById("searchInput").addEventListener("input", (e) => {
+                searchQuery = e.target.value || "";
+                renderGrid();
+            });
+
+            document.querySelectorAll("#dubTabs .dub-tab").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectedDub = btn.dataset.dub || "all";
+                    document.querySelectorAll("#dubTabs .dub-tab").forEach(t => t.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderGrid();
+                });
+            });
+        }
+
+        window.addEventListener("DOMContentLoaded", initBrowse);
+    </script>
+</body>
+</html>
