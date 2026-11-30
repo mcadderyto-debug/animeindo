@@ -276,10 +276,16 @@ const animeMasterDB = [
                         thumb: "https://i.postimg.cc/Fsc85fKG/Video-Capture-20261130-135539.jpg",
                         sources: [
                             {
-                                quality: "1080p (Coming Soon)",
+                                quality: "480p",
+                                lang: "Hindi Fan Dub",
+                                type: "mp4",
+                                url: "https://ik.imagekit.io/gulmcy6me/VID_20261130_130333_506.mp4?updatedAt=1796029067184"
+                            },
+                            {
+                                quality: "1080p",
                                 lang: "Hindi Fan Dub",
                                 type: "embed",
-                                url: ""
+                                url: "https://cinema8.com/video/4Oqv9wyD?c=js-api&autoplay=1&prev=1"
                             },
                             {
                                 quality: "4K (Coming Soon)",
