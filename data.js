@@ -45,13 +45,13 @@ const animeIndoData = {
 
     // 2. HOME PAGE CATEGORY SECTIONS
     sections: {
-        todayNewEpisode: ["jjk-01", "roi-01", "ranma-01"],
-        newAnime: ["roi-01", "polar-01", "wha-01", "gfn-01", "gl-01"],
+        todayNewEpisode: ["lubtcn-01", "jjk-01", "roi-01", "ranma-01"],
+        newAnime: ["lubtcn-01", "roi-01", "polar-01", "wha-01", "gfn-01", "gl-01"],
         trendingNow: ["jjk-01", "op-01", "opm-01", "polar-01", "lg-01"],
         darkFantasy: ["cm-01", "brk-01", "jjk-01", "rez-01"],
         animeFilm: ["yn-01", "wwy-01", "asv-01", "pancreas-01", "szm-01"],
         romCom: ["ranma-01", "fmt-01", "rag-01", "tomo-01", "ranma-old-01", "hori-01", "ashhfir-01"],
-        highSchoolRomance: ["ashhfir-01", "polar-01", "mdud-01", "fmt-01"],
+        highSchoolRomance: ["ashhfir-01", "polar-01", "lubtcn-01", "fmt-01"],
         protagonist: ["tr-01", "drs-01", "opm-01", "yamada-01"]
     },
 
@@ -80,7 +80,15 @@ const animeIndoData = {
         { id: "wha-01", title: "Witch Hat Atelier", poster: "https://i.postimg.cc/fTssgFwp/filters-quality(95)format(webp).jpg", episodes: "Coming Soon", dubType: "official", genres: ["Fantasy", "Adventure"] },
         { id: "gfn-01", title: "Go for it Nakamura-kun!!", poster: "https://i.postimg.cc/vH5B4fm0/MV5BMm-Rj-Ym-Zj-MGIt-MGQ1Mi00OTZm-LThm-MTIt-Yj-Mx-ZWZh-NWNj-Njcz-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "New", dubType: "fandub", genres: ["Rom-Com", "Comedy"] },
         { id: "gl-01", title: "GoodBye Lara", poster: "https://i.postimg.cc/3rSQrR7v/filters-quality(95)format(webp)-(3).jpg", episodes: "New", dubType: "fandub", genres: ["Fantasy", "Drama"] },
-
+        {
+            id: "lubtcn-01",
+            title: "Love Unseen Beneath The Clear Night",
+            poster: "https://i.postimg.cc/h4zBf5fw/MV5BNz-Iw-Nm-Yx-Mm-Ut-Mz-A0Zi00Nm-E4LTk4NDEt-MWFk-OGM0Mz-Ji-Yjcz-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg",
+            episodes: "EP 1 • 480p",
+            dubType: "fandub",
+            genres: ["Romance", "Drama", "Rom-Com", "Comedy", "Emotional", "Slice of Life"]
+        },
+        
         // Trending & Others
         { id: "op-01", title: "One Piece", poster: "https://i.postimg.cc/1ty1XVfg/filters-quality(95)format(webp)-(1).jpg", episodes: "EP 1100+", dubType: "official", genres: ["Adventure", "Action"] },
         { id: "opm-01", title: "One-Punch Man", poster: "https://i.postimg.cc/kgykZXjT/MV5BNz-Mw-OGQ5MWIt-Nz-E3My00ZDYy-LTk4Nz-At-ZWIy-YWI0NTZh-Yz-Y0Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "S2", dubType: "official", genres: ["Action", "Comedy"] },
