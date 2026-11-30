@@ -256,14 +256,14 @@ const animeMasterDB = [
 {
         id: "lubtcn-01",
         title: "Love Unseen Beneath The Clear Night",
-        dubType: "fandub",
-        languages: ["Hindi Fan Dub"],
+        dubType: "official",
+        languages: ["Hindi offcial Dub"],
         description: "Raat ke saaf aasmaan ke neeche chhupi ek anokhi aur emotional high school romance kahani jisme masti, drama aur slice-of-life pal bhare hue hain.",
         bgPoster: "https://i.postimg.cc/h4zBf5fw/MV5BNz-Iw-Nm-Yx-Mm-Ut-Mz-A0Zi00Nm-E4LTk4NDEt-MWFk-OGM0Mz-Ji-Yjcz-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg",
         logo: "https://i.postimg.cc/1zCkzGPR/o-Hdk-Xxru-Bs-Qk-UUtgd0XNkzdyc3G.png",
         ageRating: "U/A 13-16+",
         genres: ["Romance", "Drama", "Rom-Com", "Comedy", "Emotional", "Slice of Life"],
-        status: "Fan Dub",
+        status: "offcial Dub",
         rating: "4.8",
         votes: "1,420",
         seasons: [
@@ -277,19 +277,19 @@ const animeMasterDB = [
                         sources: [
                             {
                                 quality: "480p",
-                                lang: "Hindi Fan Dub",
+                                lang: "Hindi Official Dub",
                                 type: "mp4",
                                 url: "https://ik.imagekit.io/gulmcy6me/VID_20261130_130333_506.mp4?updatedAt=1796029067184"
                             },
                             {
                                 quality: "1080p",
-                                lang: "Hindi Fan Dub",
+                                lang: "Hindi Official Dub",
                                 type: "embed",
                                 url: "https://cinema8.com/video/4Oqv9wyD?c=js-api&autoplay=1&prev=1"
                             },
                             {
                                 quality: "4K (Coming Soon)",
-                                lang: "Hindi Fan Dub",
+                                lang: "Hindi Official Dub",
                                 type: "embed",
                                 url: ""
                             }
