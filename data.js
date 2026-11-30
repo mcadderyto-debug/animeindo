@@ -84,7 +84,7 @@ const animeIndoData = {
             id: "lubtcn-01",
             title: "Love Unseen Beneath The Clear Night",
             poster: "https://i.postimg.cc/h4zBf5fw/MV5BNz-Iw-Nm-Yx-Mm-Ut-Mz-A0Zi00Nm-E4LTk4NDEt-MWFk-OGM0Mz-Ji-Yjcz-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg",
-            episodes: "EP 1 • 480p",
+            episodes: "EP 12",
             dubType: "fandub",
             genres: ["Romance", "Drama", "Rom-Com", "Comedy", "Emotional", "Slice of Life"]
         },
