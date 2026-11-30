@@ -276,12 +276,6 @@ const animeMasterDB = [
                         thumb: "https://i.postimg.cc/Fsc85fKG/Video-Capture-20261130-135539.jpg",
                         sources: [
                             {
-                               quality: "480p",
-                               lang: "Hindi Fan Dub",
-                                type: "mp4",
-                                url: "https://ik.imagekit.io/gulmcy6me/VID_20261130_130333_506.mp4?updatedAt=1796029067184"
-                            },
-                            {
                                 quality: "1080p (Coming Soon)",
                                 lang: "Hindi Fan Dub",
                                 type: "embed",
