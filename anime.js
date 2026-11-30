@@ -244,13 +244,65 @@ const animeMasterDB = [
                         {
                             quality: "1080p",
                             lang: "Hindi Fan Dub",
-                            type: "embed",
-                            url: "https://drive.google.com/file/d/1soTrTNTIBOWoNMYqvt_c5QaERDRzLryu/view?usp=drivesdk"
+                            type: "mp4",
+                            url: "https://drive.google.com/uc?export=download&id=1soTrTNTIBOWoNMYqvt_c5QaERDRzLryu"
                         }
                     ]
                 }
             ]
         }
     ]
-}
-];;
+},
+{
+        id: "lubtcn-01",
+        title: "Love Unseen Beneath The Clear Night",
+        dubType: "fandub",
+        languages: ["Hindi Fan Dub"],
+        description: "Raat ke saaf aasmaan ke neeche chhupi ek anokhi aur emotional high school romance kahani jisme masti, drama aur slice-of-life pal bhare hue hain.",
+        bgPoster: "https://i.postimg.cc/h4zBf5fw/MV5BNz-Iw-Nm-Yx-Mm-Ut-Mz-A0Zi00Nm-E4LTk4NDEt-MWFk-OGM0Mz-Ji-Yjcz-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg",
+        logo: "https://i.postimg.cc/1zCkzGPR/o-Hdk-Xxru-Bs-Qk-UUtgd0XNkzdyc3G.png",
+        ageRating: "U/A 13-16+",
+        genres: ["Romance", "Drama", "Rom-Com", "Comedy", "Emotional", "Slice of Life"],
+        status: "Fan Dub",
+        rating: "4.8",
+        votes: "1,420",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "An Encounter",
+                        thumb: "https://i.postimg.cc/Fsc85fKG/Video-Capture-20261130-135539.jpg",
+                        sources: [
+                            {
+                                quality: "480p",
+                                lang: "Hindi Fan Dub",
+                                type: "embed",
+                                url: "https://drive.google.com/file/d/1uNpcBKAMZRylq4CBSKUlb1aBVrbKIWyu/view?usp=drivesdk"
+                            },
+                            {
+                               quality: "480p",
+                               lang: "Hindi Fan Dub",
+                                type: "mp4",
+                                url: "https://ik.imagekit.io/gulmcy6me/VID_20261130_130333_506.mp4?updatedAt=1796029067184"
+                            },
+                            {
+                                quality: "1080p (Coming Soon)",
+                                lang: "Hindi Fan Dub",
+                                type: "embed",
+                                url: ""
+                            },
+                            {
+                                quality: "4K (Coming Soon)",
+                                lang: "Hindi Fan Dub",
+                                type: "embed",
+                                url: ""
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+];
