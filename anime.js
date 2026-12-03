@@ -290,7 +290,7 @@ const animeMasterDB = [
                             {
                                 quality: "4K (Coming Soon)",
                                 lang: "Hindi Official Dub",
-                                type: "embed",
+                                type: "mp4",
                                 url: "https://jumpshare.com/share/GzvuKO95Y2KcRkqYZyRX"
                             }
                         ]
