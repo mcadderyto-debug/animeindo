@@ -291,7 +291,7 @@ const animeMasterDB = [
                                 quality: "4K (Coming Soon)",
                                 lang: "Hindi Official Dub",
                                 type: "mp4",
-                                url: "https://jumpshare.com/share/GzvuKO95Y2KcRkqYZyRX"
+                                url: "https://www.image2url.com/r2/default/videos/1796298036892-52d5a95a-03ad-484f-bbe5-3349a3e57aa2.mp4"
                             }
                         ]
                     }
