@@ -95,6 +95,14 @@ const animeIndoData = {
         { id: "lg-01", title: "Liar Game", poster: "https://i.postimg.cc/W4v1m3dp/MV5BZWY1NGMw-Y2Ut-Zj-Ez-NS00YTI3LTlh-NWMt-ZDIz-OGNk-NGUx-Mz-Ax-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "New", dubType: "fandub", genres: ["Psychological", "Thriller"] },
         { id: "brk-01", title: "Berserk", poster: "https://i.postimg.cc/9F92x25r/MV5BOTY0ZGMw-Zm-Et-NDVm-My00OWJm-LWFl-Nj-Et-MGZk-NTdl-N2Ez-OWVm-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "EP 25", dubType: "fandub", genres: ["Dark Fantasy", "Action"] },
         { id: "rez-01", title: "Re:Zero", poster: "https://i.postimg.cc/c4txVYYd/MV5BOTIy-NGIz-Y2Et-Yj-My-ZS00Y2M0LWE4MTkt-Nm-Q3Y2Iw-ZTBh-NWE2Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "S3", dubType: "official", genres: ["Dark Fantasy", "Isekai"] },
+        {
+            id: "bluebox-01",
+            title: "Blue Box",
+            poster: "https://i.postimg.cc/T3DyYG59/MV5BMTI1OTE2ZWQt-OWI0NC00ZTZh-LTgw-ZTEt-Nm-Jh-ZGVm-OWFm-OGJl-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+            episodes: "EP 1 • 480p",
+            dubType: "official",
+            genres: ["Romance", "Sports", "High School", "Slice of Life"]
+        },
 
         // Films
         { id: "wwy-01", title: "Weathering With You", poster: "https://i.postimg.cc/Nj04sssx/MV5BMm-Ji-YWI4Zjkt-Mzgy-ZS00Mj-Bi-LThm-OTYt-ZWJm-OTUz-OTFk-MTFi-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "Movie", dubType: "official", genres: ["Romance", "Fantasy"] },
