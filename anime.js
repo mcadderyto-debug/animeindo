@@ -298,5 +298,66 @@ const animeMasterDB = [
                 ]
             }
         ]
+    },
+    {
+        id: "bluebox-01",
+        title: "Blue Box",
+        dubType: "official",
+        languages: ["Hindi Official Dub"],
+        description: "Taiki Inomata aur Chinatsu Kano ki sports aur high school romance ki kahani.",
+        bgPoster: "https://i.postimg.cc/T3DyYG59/MV5BMTI1OTE2ZWQt-OWI0NC00ZTZh-LTgw-ZTEt-Nm-Jh-ZGVm-OWFm-OGJl-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+        logo: "https://i.postimg.cc/qv3tM068/Site-logo.webp",
+        ageRating: "U/A 13+",
+        genres: ["Romance", "Sports", "High School", "Slice of Life"],
+        status: "Official Dub",
+        rating: "4.9",
+        votes: "1,250",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                poster: "https://i.postimg.cc/T3DyYG59/MV5BMTI1OTE2ZWQt-OWI0NC00ZTZh-LTgw-ZTEt-Nm-Jh-ZGVm-OWFm-OGJl-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "",
+                        thumb: "https://i.postimg.cc/rwrdFcR5/Video-Capture-20261204-103430.jpg",
+                        sources: [
+                            { quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://app.videas.com/embed/01a23f68-1ce6-73ea-88d2-ae6981937302/" },
+                            { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" },
+                            { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }
+                        ]
+                    },
+                    { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 3, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 4, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 5, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 6, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 7, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 11, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 12, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 13, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 14, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 15, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 16, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 17, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 18, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 19, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 20, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 21, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 22, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 23, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 24, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                    { epNum: 25, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "embed", url: "" }] }
+                ]
+            },
+            {
+                seasonName: "Season 2",
+                poster: "https://i.postimg.cc/fR93TZSf/filters-quality(95)format(webp).jpg",
+                episodes: []
+            }
+        ]
     }
 ];
