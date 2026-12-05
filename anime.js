@@ -294,6 +294,37 @@ const animeMasterDB = [
                                 url: "https://www.image2url.com/r2/default/videos/1796298036892-52d5a95a-03ad-484f-bbe5-3349a3e57aa2.mp4"
                             }
                         ]
+                    },
+                    {
+                        epNum: 2,
+                        title: "Fuyutsuki Koharu",
+                        thumb: "https://i.postimg.cc/sg2SWBY5/Screenshot-20261205-210834-Gallery.jpg",
+                        sources: [
+                            {
+                                quality: "360q",
+                                lang: "Hindi Official Dub",
+                                type: "mp4",
+                                url: ""
+                            },
+                            {
+                                quality: "480q",
+                                lang: "Hindi Official Dub",
+                                type: "mp4",
+                                url: "https://www.image2url.com/r2/default/videos/1796484683454-39bfd066-5c6b-48eb-87d2-5c8203e36a50.mkv"
+                            },
+                            {
+                                quality: "1080q",
+                                lang: "Hindi Official Dub",
+                                type: "mp4",
+                                url: ""
+                            },
+                            {
+                                quality: "4k Coming Soon",
+                                lang: "Hindi Official Dub",
+                                type: "mp4",
+                                url: ""
+                            }
+                        ]
                     }
                 ]
             }
