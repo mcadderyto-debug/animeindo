@@ -316,7 +316,7 @@ const animeMasterDB = [
                                 quality: "1080q",
                                 lang: "Hindi Official Dub",
                                 type: "mp4",
-                                url: ""
+                                url: "https://app.videas.com/share/wgjdp3_9eAUBvcQprS6Up68NzI2cKspxbCx1Q4NaKJQ"
                             },
                             {
                                 quality: "4k Coming Soon",
