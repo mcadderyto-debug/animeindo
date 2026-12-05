@@ -301,19 +301,19 @@ const animeMasterDB = [
                         thumb: "https://i.postimg.cc/sg2SWBY5/Screenshot-20261205-210834-Gallery.jpg",
                         sources: [
                             {
-                                quality: "360q",
+                                quality: "360p",
                                 lang: "Hindi Official Dub",
                                 type: "mp4",
                                 url: ""
                             },
                             {
-                                quality: "480q",
+                                quality: "480p",
                                 lang: "Hindi Official Dub",
                                 type: "mp4",
                                 url: "https://www.image2url.com/r2/default/videos/1796484683454-39bfd066-5c6b-48eb-87d2-5c8203e36a50.mkv"
                             },
                             {
-                                quality: "1080q",
+                                quality: "1080p",
                                 lang: "Hindi Official Dub",
                                 type: "mp4",
                                 url: "https://app.videas.com/share/wgjdp3_9eAUBvcQprS6Up68NzI2cKspxbCx1Q4NaKJQ"
