@@ -107,10 +107,10 @@ const animeMasterDB = [
         id: "ranma-01",
         title: "Ranma ½",
         dubType: "official",
-        languages: ["Hindi", "Japanese"],
+        languages: ["Hindi Official Dub"],
         description: "Ranma Saotome ek martial artist hai jo Jusenkyo ke cursed springs mein girne ke baad thande paani se ladki aur garam paani se wapas ladka ban jata hai. Akane Tendo ke sath uski nok-jhok aur comedy se bhari kahani.",
-        bgPoster: "https://i.postimg.cc/HWQ33vvM/MV5BNGNk-Zj-Qy-ZGUt-M2Q1Mi00Zm-M0LTkx-NGUt-OTZi-MGRi-YTBk-MWYx-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg",
-        logo: "",
+        bgPoster: "https://i.postimg.cc/DyZYfXHh/Anime-Ranma12-Remake-Key-Art.jpg",
+        logo: "https://i.postimg.cc/V6fWGycL/Ranma-1/2-2024-Anime-Logo.png",
         ageRating: "U/A 13+",
         genres: ["Rom-Com", "Martial Arts", "Comedy"],
         status: "Official Dub",
@@ -164,9 +164,7 @@ const animeMasterDB = [
                     { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] }
-                     ]
-                  }
-               ]
+                ]
             }
         ]
     },
