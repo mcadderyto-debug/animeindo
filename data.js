@@ -64,7 +64,7 @@ const animeIndoData = {
 
         // Fan Dub & Remake Dub Examples
         { id: "roi-01", title: "The Ramparts of Ice", poster: "https://i.postimg.cc/bvTF6CwS/filters-quality(95)format(webp)-(2).jpg", episodes: "EP 2", dubType: "fandub", genres: ["Romance", "Slice of Life"] },
-        { id: "ranma-01", title: "Ranma ½ (Classic)", poster: "https://i.postimg.cc/HWQ33vvM/MV5BNGNk-Zj-Qy-ZGUt-M2Q1Mi00Zm-M0LTkx-NGUt-OTZi-MGRi-YTBk-MWYx-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg", episodes: "Remake Dub", dubType: "remake", genres: ["Rom-Com", "Action"] },
+        { id: "ranma-01", title: "Ranma ½", poster: "https://i.postimg.cc/HWQ33vvM/MV5BNGNk-Zj-Qy-ZGUt-M2Q1Mi00Zm-M0LTkx-NGUt-OTZi-MGRi-YTBk-MWYx-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg", episodes: "34", dubType: "official", genres: ["Rom-Com", "Action"] },
         { id: "fmt-01", title: "From Me to You (Kimi ni Todoke)", poster: "https://i.postimg.cc/767vK1jx/You-and-I-Are-Polar-Opposites.webp", episodes: "Fan Dub", dubType: "fandub", genres: ["Romance", "High School"] },
         {
             id: "ranma-old-01",
