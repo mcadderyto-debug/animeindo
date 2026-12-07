@@ -46,10 +46,10 @@ const animeIndoData = {
     // 2. HOME PAGE CATEGORY SECTIONS
     sections: {
         todayNewEpisode: ["lubtcn-01", "jjk-01", "roi-01", "ranma-01"],
-        newAnime: ["lubtcn-01", "roi-01", "polar-01", "wha-01", "gfn-01", "gl-01"],
+        newAnime: ["sg-01", "roi-01", "polar-01", "wha-01", "gfn-01", "gl-01"],
         trendingNow: ["bluebox-01", "jjk-01", "op-01", "opm-01", "polar-01", "lg-01"],
         darkFantasy: ["cm-01", "brk-01", "jjk-01", "rez-01"],
-        animeFilm: ["yn-01", "wwy-01", "asv-01", "pancreas-01", "szm-01"],
+        animeFilm: ["sg-01", "yn-01", "wwy-01", "asv-01", "pancreas-01", "szm-01"],
         romCom: ["ranma-01", "fmt-01", "rag-01", "tomo-01", "ranma-old-01", "hori-01", "ashhfir-01"],
         highSchoolRomance: ["ashhfir-01", "polar-01", "lubtcn-01", "fmt-01"],
         protagonist: ["tr-01", "drs-01", "opm-01", "yamada-01"]
