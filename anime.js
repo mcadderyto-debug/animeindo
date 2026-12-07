@@ -437,5 +437,45 @@ const animeMasterDB = [
                 ]
             }
         ]
+    },
+    {
+        id: "sg-01",
+        title: "Summer Ghost",
+        dubType: "fandub",
+        languages: ["Hindi Fan Dub"],
+        description: "Teen aise dost jo ek ghost legend ki sachai jaanne nikalte hain—jisme ek aisi ghost aati hai jo sirf un logon ko dikhti hai jo apni zindagi khatam karne ke kareeb hote hain. Ek emotional aur supernatural short movie.",
+        bgPoster: "https://i.postimg.cc/BbtgZcxX/ems-c-HJk-LWVtcy1hc3Nld-HMvb-W92a-WVz-Lz-Jk-YTgw-ODZh-LWE3NDMt-NGFm-MC05MTVi-LTVm-Zm-Vk-Mm-Y5OGQ0Zi5.jpg",
+        logo: "https://i.postimg.cc/sx2nQRRs/Picsart-26-12-07-23-33-27-146.png",
+        ageRating: "U/A 13+",
+        genres: ["Supernatural", "Drama", "Emotional"],
+        status: "Fan Dub",
+        rating: "4.8",
+        votes: "1,150",
+        seasons: [
+            {
+                seasonName: "Movie",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "Summer Ghost (Full Movie)",
+                        thumb: "https://i.postimg.cc/mZdpxhQw/Video-Capture-20261207-232846.jpg",
+                        sources: [
+                            {
+                                quality: "480p",
+                                lang: "Hindi Fan Dub",
+                                type: "embed",
+                                url: "https://app.videas.com/share/Hq3t5oV8SP9I4ZL3Gwyt5_4PJlYG9TR4PILetyNMbk4"
+                            },
+                            {
+                                quality: "720p",
+                                lang: "Hindi Fan Dub",
+                                type: "embed",
+                                url: ""
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
     }
 ];
