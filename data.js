@@ -103,6 +103,14 @@ const animeIndoData = {
             dubType: "official",
             genres: ["Romance", "Sports", "High School", "Slice of Life"]
         },
+        {
+            id: "sg-01",
+            title: "Summer Ghost",
+            poster: "https://i.postimg.cc/BbtgZcxX/ems-c-HJk-LWVtcy1hc3Nld-HMvb-W92a-WVz-Lz-Jk-YTgw-ODZh-LWE3NDMt-NGFm-MC05MTVi-LTVm-Zm-Vk-Mm-Y5OGQ0Zi5.jpg",
+            episodes: "Movie • 480p",
+            dubType: "fandub",
+            genres: ["Supernatural", "Drama", "Emotional"]
+        },
 
         // Films
         { id: "wwy-01", title: "Weathering With You", poster: "https://i.postimg.cc/Nj04sssx/MV5BMm-Ji-YWI4Zjkt-Mzgy-ZS00Mj-Bi-LThm-OTYt-ZWJm-OTUz-OTFk-MTFi-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "Movie", dubType: "official", genres: ["Romance", "Fantasy"] },
