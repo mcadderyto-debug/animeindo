@@ -46,7 +46,7 @@ const animeIndoData = {
     // 2. HOME PAGE CATEGORY SECTIONS
     sections: {
         todayNewEpisode: ["lubtcn-01", "jjk-01", "roi-01", "ranma-01"],
-        newAnime: ["sg-01", "roi-01", "polar-01", "wha-01", "gfn-01", "gl-01"],
+        newAnime: ["sg-01", "mog-01", "polar-01", "wha-01", "gfn-01", "gl-01"],
         trendingNow: ["bluebox-01", "jjk-01", "op-01", "opm-01", "polar-01", "lg-01"],
         darkFantasy: ["cm-01", "brk-01", "jjk-01", "rez-01"],
         animeFilm: ["sg-01", "yn-01", "wwy-01", "asv-01", "pancreas-01", "szm-01"],
@@ -110,6 +110,14 @@ const animeIndoData = {
             episodes: "Movie • 480p",
             dubType: "fandub",
             genres: ["Supernatural", "Drama", "Emotional"]
+        },
+        {
+            id: "mog-01",
+            title: "My Onii Girl",
+            poster: "https://i.postimg.cc/XqCp5B2N/images-(3).jpg",
+            episodes: "Movie • 1080p",
+            dubType: "official",
+            genres: ["Slice of Life", "Drama", "Emotional"]
         },
 
         // Films
