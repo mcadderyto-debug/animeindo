@@ -477,5 +477,45 @@ const animeMasterDB = [
                 ]
             }
         ]
+    },
+    {
+        id: "mog-01",
+        title: "My Onii Girl",
+        dubType: "official",
+        languages: ["Hindi Official Dub"],
+        description: "Ek anokhi aur emotional movie jisme bhai-behan ya kareebi rishte, masti aur har pal ko khaas banane wali kahani dikhayi gayi hai.",
+        bgPoster: "https://i.postimg.cc/XqCp5B2N/images-(3).jpg",
+        logo: "https://i.postimg.cc/bvwHK8Ym/Picsart-26-12-09-13-41-48-639.png",
+        ageRating: "U/A 13+",
+        genres: ["Slice of Life", "Drama", "Emotional"],
+        status: "Official Dub",
+        rating: "4.8",
+        votes: "1,100",
+        seasons: [
+            {
+                seasonName: "Movie",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "My Onii Girl (Full Movie)",
+                        thumb: "https://i.postimg.cc/9F1jpFvF/Screenshot-20261209-133012-MX-Player.jpg",
+                        sources: [
+                            {
+                                quality: "360p",
+                                lang: "Hindi Official Dub",
+                                type: "embed",
+                                url: "https://app.videas.com/share/SavAiUmwdS7FWO1feEahBZamabJ01lEBUDaCGN7ZNec"
+                            },
+                            {
+                                quality: "1080p",
+                                lang: "Hindi Official Dub",
+                                type: "embed",
+                                url: "https://cinema8.com/video/1Ob29Q4O"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
     }
 ];
