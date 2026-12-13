@@ -165,18 +165,18 @@ const animeMasterDB = [
                     { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] }
                     {
-    epNum: 11,
-    title: "The Hug of Love",
-    thumb: "https://i.postimg.cc/Hs2qHM4Y/Video-Capture-20261213-110647.jpg",
-    sources: [
-        {
-            quality: "1080p",
-            lang: "Hindi Official Dub",
-            type: "embed",
-            url: "https://app.videas.com/share/jdlBaO5qyUkX3B_cfeHep8Rr3_cn7F7W6_kNLzzV6iI"
-        }
-    ]
-                        }
+                        epNum: 11,
+                        title: "The Hug of Love",
+                        thumb: "https://i.postimg.cc/Hs2qHM4Y/Video-Capture-20261213-110647.jpg",
+                        sources: [
+                            {
+                                quality: "1080p",
+                                lang: "Hindi Official Dub",
+                                type: "embed",
+                                url: "https://app.videas.com/share/jdlBaO5qyUkX3B_cfeHep8Rr3_cn7F7W6_kNLzzV6iI"
+                            }
+                        ]
+                    }
                 ]
             }
         ]
@@ -376,23 +376,23 @@ const animeMasterDB = [
                         ]
                     },
                     {
-    epNum: 3,
-    title: "The Yellow Bookmark",
-    thumb: "https://i.postimg.cc/SR4PbQns/Video-Capture-20261213-110720.jpg",
-    sources: [
-        {
-            quality: "360p",
-            lang: "Hindi Official Dub",
-            type: "mp4",
-            url: "https://www.image2url.com/r2/default/videos/1797138804171-f6282d92-7abd-4378-bc56-351bd8395184.mp4"
-        },
-        {
-            quality: "1080p",
-            lang: "Hindi Official Dub",
-            type: "embed",
-            url: "https://app.videas.com/share/I9hhPHgemICmFm6CGO2LvRFGLIHe8EoRS4dFiBoz0Ng"
-        }
-    ]
+                        epNum: 3,
+                        title: "The Yellow Bookmark",
+                        thumb: "https://i.postimg.cc/SR4PbQns/Video-Capture-20261213-110720.jpg",
+                        sources: [
+                            {
+                                quality: "360p",
+                                lang: "Hindi Official Dub",
+                                type: "mp4",
+                                url: "https://www.image2url.com/r2/default/videos/1797138804171-f6282d92-7abd-4378-bc56-351bd8395184.mp4"
+                            },
+                            {
+                                quality: "1080p",
+                                lang: "Hindi Official Dub",
+                                type: "embed",
+                                url: "https://app.videas.com/share/I9hhPHgemICmFm6CGO2LvRFGLIHe8EoRS4dFiBoz0Ng"
+                            }
+                        ]
                     }
                 ]
             }
