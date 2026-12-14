@@ -549,5 +549,39 @@ const animeMasterDB = [
                 ]
             }
         ]
-    }
+    },
+    {
+    id: "ttseog-01",
+    title: "The Tunnel to Summer, the Exit of Goodbyes",
+    dubType: "fandub",
+    languages: ["Hindi Fan Dub"],
+    description: "Kaoru Tono ek aisi mysterious tunnel ke baare mein sunta hai jo waqt aur ichhaon ko badal sakti hai—aur jab Anzu Hanashiro ke saath woh andar jaata hai, toh ek emotional aur supernatural safar shuru hota hai.",
+    bgPoster: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    logo: "https://i.postimg.cc/tT1C8N8F/zr3ty-Tafzh5RLo5AVQ4537v-MQA5.png",
+    ageRating: "U/A 13+",
+    genres: ["Romance", "Drama", "Supernatural", "Emotional"],
+    status: "Fan Dub",
+    rating: "4.8",
+    votes: "1,200",
+    seasons: [
+        {
+            seasonName: "Movie",
+            episodes: [
+                {
+                    epNum: 1,
+                    title: "The Tunnel to Summer, the Exit of Goodbyes (Full Movie)",
+                    thumb: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+                    sources: [
+                        {
+                            quality: "480p",
+                            lang: "Hindi Fan Dub",
+                            type: "embed",
+                            url: "https://app.videas.com/share/f1t9aKzmBMsJGXvtvxazhQlEBRhDHazG2VoiGLVVywI"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+ }
 ];
