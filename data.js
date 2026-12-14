@@ -46,10 +46,10 @@ const animeIndoData = {
     // 2. HOME PAGE CATEGORY SECTIONS
     sections: {
         todayNewEpisode: ["lubtcn-01", "jjk-01", "roi-01", "ranma-01"],
-        newAnime: ["sg-01", "mog-01", "polar-01", "wha-01", "gfn-01", "gl-01"],
+        newAnime: ["sg-01", "mog-01", "ttseog-01", "wha-01", "gfn-01", "gl-01"],
         trendingNow: ["bluebox-01", "jjk-01", "op-01", "opm-01", "polar-01", "lg-01"],
         darkFantasy: ["cm-01", "brk-01", "jjk-01", "rez-01"],
-        animeFilm: ["sg-01", "yn-01", "wwy-01", "asv-01", "pancreas-01", "szm-01"],
+        animeFilm: ["sg-01", "yn-01", "ttseog-01", "asv-01", "pancreas-01", "szm-01"],
         romCom: ["ranma-01", "fmt-01", "rag-01", "tomo-01", "ranma-old-01", "hori-01", "ashhfir-01"],
         highSchoolRomance: ["ashhfir-01", "polar-01", "lubtcn-01", "fmt-01"],
         protagonist: ["tr-01", "drs-01", "opm-01", "yamada-01"]
@@ -125,6 +125,14 @@ const animeIndoData = {
         { id: "asv-01", title: "A Silent Voice", poster: "https://i.postimg.cc/Dfdd1Jmv/MV5BOTFi-Nz-Ri-OWEt-YTQw-Ny00Nm-Ri-LWE0ZWYt-NTE0Yj-Ex-Zj-Fm-Zjkw-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "Movie", dubType: "official", genres: ["Drama", "Romance"] },
         { id: "pancreas-01", title: "I Want to Eat Your Pancreas", poster: "https://i.postimg.cc/pXrhypjv/let-me-eat-your-pancreas-2017-live-action-film-vs-i-want-to-v0-gpvnihogwke21.jpg", episodes: "Movie", dubType: "official", genres: ["Drama", "Romance"] },
         { id: "szm-01", title: "Suzume", poster: "https://i.postimg.cc/mrbmFYyh/91m-S9p-S8Nn-L.jpg", episodes: "Movie", dubType: "official", genres: ["Adventure", "Fantasy"] },
+        {
+    id: "ttseog-01",
+    title: "The Tunnel to Summer, the Exit of Goodbyes",
+    poster: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    episodes: "Movie • 480p",
+    dubType: "fandub",
+    genres: ["Romance", "Drama", "Supernatural", "Emotional"]
+        },
 
         // Rom-Com & School
         { id: "rag-01", title: "Rent a Girlfriend", poster: "https://i.postimg.cc/SKYcRVnC/MV5BNThi-MDM2MTkt-NGMw-Yi00NTY3LWEy-Mz-Qt-NDg1NDBl-YWIw-YTU3Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg", episodes: "S3", dubType: "official", genres: ["Rom-Com", "Romance"] },
