@@ -39,7 +39,6 @@
             min-height: 100vh;
         }
 
-        /* --- BACK TO HOME BUTTON --- */
         .back-home-btn {
             position: fixed;
             top: 16px;
@@ -65,7 +64,6 @@
             color: var(--cyan);
         }
 
-        /* --- HERO POSTER --- */
         .poster-hero {
             position: relative;
             width: 100%;
@@ -92,7 +90,6 @@
             );
         }
 
-        /* --- MAIN INFO CONTAINER --- */
         .details-wrap {
             padding: 0 16px;
             margin-top: -28px;
@@ -135,7 +132,6 @@
             color: var(--cyan);
         }
 
-        /* --- DUB TYPE & LANGUAGES CARD --- */
         .dub-info-card {
             background: var(--bg-card);
             border: 1px solid var(--glass-border);
@@ -208,7 +204,6 @@
             color: #f1f5f9;
         }
 
-        /* --- RATING & INTERACTIVE RATE BOX --- */
         .rating-card {
             background: var(--bg-card);
             border: 1px solid var(--glass-border);
@@ -278,7 +273,6 @@
             transform: scale(1.2);
         }
 
-        /* --- ACTION BUTTONS --- */
         .action-bar {
             display: grid;
             grid-template-columns: 1.6fr 1fr 1fr;
@@ -317,7 +311,6 @@
             gap: 6px;
         }
 
-        /* --- SYNOPSIS & GENRES --- */
         .synopsis-box {
             background: rgba(15, 20, 36, 0.55);
             border: 1px solid rgba(130, 170, 255, 0.12);
@@ -349,7 +342,6 @@
             border: 1px solid rgba(56, 189, 248, 0.25);
         }
 
-        /* --- SEASON SWITCHER --- */
         .section-heading {
             margin: 0 0 10px 0;
             font-size: 15px;
@@ -399,7 +391,6 @@
             box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
         }
 
-        /* --- EPISODE CARDS --- */
         .episodes-stack {
             display: flex;
             flex-direction: column;
@@ -457,8 +448,18 @@
             min-width: 0;
         }
 
+        .ep-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
         .ep-season-tag {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             font-size: 10px;
             font-weight: 800;
             padding: 2px 7px;
@@ -466,7 +467,35 @@
             background: rgba(168, 85, 247, 0.2);
             color: #e9d5ff;
             border: 1px solid rgba(168, 85, 247, 0.4);
-            margin-bottom: 4px;
+        }
+
+        .ep-kind-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .kind-movie {
+            background: rgba(251, 191, 36, 0.18);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+        }
+
+        .kind-special {
+            background: rgba(52, 211, 153, 0.18);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .kind-episode {
+            background: rgba(56, 189, 248, 0.15);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
 
         .ep-name {
@@ -485,7 +514,6 @@
             color: var(--text-muted);
         }
 
-        /* --- BOTTOM SHEET FOR MY LIST --- */
         .bottom-sheet {
             position: fixed;
             inset: 0;
@@ -553,7 +581,6 @@
             </div>
         </div>
 
-        <!-- DUB TYPE & AVAILABLE LANGUAGES -->
         <div class="dub-info-card">
             <div class="dub-info-top">
                 <div id="dubBadgeSlot"></div>
@@ -565,7 +592,6 @@
             </div>
         </div>
 
-        <!-- RATING & RATE OPTION -->
         <div class="rating-card">
             <div class="rating-score-box">
                 <span class="rating-big" id="avgRatingText">4.8</span>
@@ -586,7 +612,6 @@
             </div>
         </div>
 
-        <!-- QUICK ACTIONS -->
         <div class="action-bar">
             <a href="#" id="quickWatchBtn" class="btn-primary-watch">
                 <i class="fa-solid fa-play"></i>
@@ -602,22 +627,18 @@
             </button>
         </div>
 
-        <!-- SYNOPSIS & GENRES -->
         <div class="synopsis-box">
             <p class="synopsis-text" id="synopsisText"></p>
             <div class="genre-tags" id="genreTags"></div>
         </div>
 
-        <!-- SEASONS SWITCHER (S1, S2...) -->
         <h2 class="section-heading"><span class="bar"></span>Seasons</h2>
         <div class="season-switcher" id="seasonSwitcher"></div>
 
-        <!-- EPISODES LIST -->
         <h2 class="section-heading"><span class="bar"></span>Episodes</h2>
         <div class="episodes-stack" id="episodesList"></div>
     </main>
 
-    <!-- MY LIST BOTTOM SHEET -->
     <div class="bottom-sheet" id="listSheet" onclick="toggleSheet(false)">
         <div class="sheet-panel" onclick="event.stopPropagation()">
             <h3 style="margin:0 0 14px 0;font-size:15px;">Save to List</h3>
@@ -676,18 +697,48 @@
             return Array.from(langs).join(" • ");
         }
 
+        function getEntryKind(seasonName, ep) {
+            const sText = String(seasonName || "").toLowerCase();
+            const tText = String((ep && ep.title) || "").toLowerCase();
+            const numText = String((ep && ep.epNum) || "").toLowerCase();
+
+            if (ep && (ep.type === "movie" || ep.isMovie)) return "movie";
+            if (sText.includes("movie") || tText.includes("full movie") || /\bmovie\b/.test(tText)) return "movie";
+
+            if (ep && (ep.type === "special" || ep.isSpecial)) return "special";
+            if (sText.includes("special") || sText.includes("ova") || tText.includes("special") || tText.includes("ova") || numText.startsWith("sp") || numText.startsWith("ova")) {
+                return "special";
+            }
+            return "episode";
+        }
+
+        function getKindTagHtml(kind) {
+            if (kind === "movie") {
+                return `<span class="ep-kind-tag kind-movie"><i class="fa-solid fa-clapperboard"></i> Movie</span>`;
+            }
+            if (kind === "special") {
+                return `<span class="ep-kind-tag kind-special"><i class="fa-solid fa-sparkles"></i> Special</span>`;
+            }
+            return `<span class="ep-kind-tag kind-episode"><i class="fa-solid fa-tv"></i> Episode</span>`;
+        }
+
+        function buildStreamUrl(seasonIdx, ep) {
+            return `stream.html?id=${encodeURIComponent(animeObj.id)}&s=${encodeURIComponent(seasonIdx)}&ep=${encodeURIComponent(ep.epNum)}`;
+        }
+
         function buildSeasonsList(dbEntry, homeEntry) {
             if (dbEntry && Array.isArray(dbEntry.seasons) && dbEntry.seasons.length > 0) {
                 return dbEntry.seasons.map((s, idx) => ({
+                    index: idx,
                     code: `S${idx + 1}`,
                     name: s.seasonName || `Season ${idx + 1}`,
                     episodes: Array.isArray(s.episodes) ? s.episodes : []
                 }));
             }
-            // Fallback if anime is only in data.js so far
             const poster = (dbEntry && dbEntry.bgPoster) || (homeEntry && homeEntry.poster) || FALLBACK_POSTER;
             return [
                 {
+                    index: 0,
                     code: "S1",
                     name: "Season 1",
                     episodes: [
@@ -758,7 +809,7 @@
             const firstEp = seasonsData[0] && seasonsData[0].episodes[0];
             const watchBtn = document.getElementById("quickWatchBtn");
             if (firstEp) {
-                watchBtn.href = `stream.html?id=${encodeURIComponent(animeObj.id)}&ep=${encodeURIComponent(firstEp.epNum)}`;
+                watchBtn.href = buildStreamUrl(0, firstEp);
             } else {
                 watchBtn.style.opacity = "0.5";
                 watchBtn.removeAttribute("href");
@@ -831,18 +882,28 @@
                 return;
             }
 
-            listEl.innerHTML = season.episodes.map(ep => {
+            listEl.innerHTML = season.episodes.map((ep, epIdx) => {
                 const thumb = ep.thumb || animeObj.poster || FALLBACK_POSTER;
-                const epLabel = isNaN(ep.epNum) ? ep.epNum : `EP ${ep.epNum}`;
+                const kind = getEntryKind(season.name, ep);
+                const epLabel = kind === "movie"
+                    ? "MOVIE"
+                    : (isNaN(Number(ep.epNum)) ? String(ep.epNum || `SP ${epIdx + 1}`) : `EP ${ep.epNum}`);
+                const displayTitle = (ep.title && ep.title.trim())
+                    ? ep.title.trim()
+                    : (kind === "movie" ? `${animeObj.title} (Full Movie)` : `${season.code} Episode ${ep.epNum || epIdx + 1}`);
+
                 return `
-                    <a href="stream.html?id=${encodeURIComponent(animeObj.id)}&ep=${encodeURIComponent(ep.epNum)}" class="ep-item-card">
+                    <a href="${buildStreamUrl(sIdx, ep)}" class="ep-item-card">
                         <div class="ep-thumb-box">
-                            <img src="${thumb}" alt="${ep.title}" loading="lazy" onerror="this.src='${FALLBACK_POSTER}'">
+                            <img src="${thumb}" alt="${displayTitle}" loading="lazy" onerror="this.src='${FALLBACK_POSTER}'">
                             <div class="ep-play-badge"><i class="fa-solid fa-play"></i></div>
                         </div>
                         <div class="ep-meta">
-                            <span class="ep-season-tag">${season.code} • ${epLabel}</span>
-                            <h3 class="ep-name">${ep.title}</h3>
+                            <div class="ep-badge-row">
+                                <span class="ep-season-tag">${season.code} • ${epLabel}</span>
+                                ${getKindTagHtml(kind)}
+                            </div>
+                            <h3 class="ep-name">${displayTitle}</h3>
                             <div class="ep-sub-meta">${season.name} • ${animeObj.languages}</div>
                         </div>
                     </a>
@@ -907,4 +968,4 @@
         window.addEventListener("DOMContentLoaded", initPage);
     </script>
 </body>
-</html>
+    </html>
