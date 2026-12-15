@@ -11,12 +11,13 @@
     <style>
         :root {
             --bg-deep: #06070d;
-            --bg-card: rgba(18, 22, 38, 0.82);
+            --bg-card: rgba(18, 22, 38, 0.84);
             --glass-border: rgba(130, 170, 255, 0.18);
             --cyan: #38bdf8;
             --violet: #a855f7;
             --gold: #fbbf24;
             --emerald: #34d399;
+            --rose: #fb7185;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
@@ -28,7 +29,7 @@
 
         body {
             margin: 0;
-            padding-bottom: 48px;
+            padding-bottom: 52px;
             background-color: var(--bg-deep);
             color: var(--text-main);
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -45,20 +46,38 @@
             z-index: -1;
         }
 
-        /* --- CLEAN PLAYER STAGE --- */
+        /* --- PLAYER STAGE (CUSTOM + HOST EMBED) --- */
+        .player-wrap {
+            position: relative;
+            width: 100%;
+            background: #000;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+        }
+
         .player-stage {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
-            background: #000;
+            background: #04060c;
             overflow: hidden;
         }
 
-        .player-stage iframe,
-        .player-stage video {
+        .player-stage.embed-mode {
+            background: #05070e;
+        }
+
+        .player-stage iframe {
             width: 100%;
             height: 100%;
             border: none;
+            display: block;
+            background: #000;
+        }
+
+        .player-stage video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             display: block;
             background: #000;
         }
@@ -67,18 +86,145 @@
             position: absolute;
             top: 10px;
             left: 10px;
-            z-index: 15;
+            z-index: 20;
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(8, 12, 24, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(8, 12, 24, 0.78);
+            backdrop-filter: blur(8px);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             font-size: 13px;
+        }
+
+        .source-tag-float {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 18;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(8, 12, 24, 0.78);
+            border: 1px solid rgba(130, 170, 255, 0.25);
+            color: #cbd5e1;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            pointer-events: none;
+        }
+
+        .empty-source-box {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.12), rgba(6, 7, 13, 0.96));
+            z-index: 12;
+        }
+
+        .empty-source-box.show {
+            display: flex;
+        }
+
+        .empty-source-box i {
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .empty-source-box p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            max-width: 280px;
+        }
+
+        /* --- CUSTOM CONTROLS FOR DIRECT VIDEO --- */
+        .custom-controls {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            padding: 9px 12px 10px;
+            background: linear-gradient(180deg, rgba(11, 15, 28, 0.96), rgba(6, 8, 16, 0.98));
+            border-bottom: 1px solid rgba(130, 170, 255, 0.14);
+        }
+
+        .custom-controls.active {
+            display: flex;
+        }
+
+        .seek-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .time-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            color: #cbd5e1;
+            min-width: 36px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-lbl.right {
+            text-align: right;
+        }
+
+        input[type="range"].seek-bar {
+            flex: 1;
+            height: 4px;
+            accent-color: var(--cyan);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .ctrl-btn-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .ctrl-left, .ctrl-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(130, 170, 255, 0.2);
+            color: #f8fafc;
+            border-radius: 9px;
+            height: 30px;
+            padding: 0 10px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .c-btn.icon-only {
+            width: 32px;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .c-btn.active-accent {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(251, 191, 36, 0.12);
         }
 
         /* --- SCREEN LOCK OVERLAY --- */
@@ -119,9 +265,9 @@
         .top-meta-line {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-wrap: wrap;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .dub-badge {
@@ -154,6 +300,38 @@
             border: 1px solid rgba(52, 211, 153, 0.45);
         }
 
+        .kind-sign {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sign-movie {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.14));
+            color: #fef08a;
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+        }
+
+        .sign-special {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.24), rgba(16, 185, 129, 0.14));
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.55);
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.2);
+        }
+
+        .sign-episode {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.18));
+            color: #e0f2fe;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+
         .lang-pill-info {
             font-size: 11px;
             font-weight: 700;
@@ -180,6 +358,14 @@
             border: 1px solid var(--glass-border);
         }
 
+        .ep-kicker-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+
         .ep-kicker {
             font-size: 10px;
             font-weight: 800;
@@ -188,14 +374,23 @@
             letter-spacing: 0.6px;
         }
 
+        .season-mini-tag {
+            font-size: 10px;
+            font-weight: 800;
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 1px 7px;
+            border-radius: 6px;
+        }
+
         .ep-heading {
-            margin: 3px 0 0;
+            margin: 0;
             font-size: 14px;
             font-weight: 800;
             color: #f8fafc;
         }
 
-        /* Half-width row: Last Watched + Lock/Lang */
         .half-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -353,30 +548,67 @@
         </button>
     </div>
 
-    <!-- CLEAN PLAYER STAGE (NO OVERLAPPING BUTTONS) -->
-    <div class="player-stage" id="playerStage">
-        <button type="button" class="back-float" onclick="goBack()" aria-label="Back">
-            <i class="fa-solid fa-arrow-left"></i>
-        </button>
-        <iframe id="embedPlayer" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-        <video id="directPlayer" controls playsinline style="display:none;"></video>
+    <!-- PLAYER WRAPPER -->
+    <div class="player-wrap" id="playerWrap">
+        <div class="player-stage" id="playerStage">
+            <button type="button" class="back-float" onclick="goBack()" aria-label="Back">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <span class="source-tag-float" id="sourceModeBadge">PLAYER</span>
+            <iframe id="embedPlayer" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+            <video id="directPlayer" playsinline style="display:none;"></video>
+            <div class="empty-source-box" id="emptySourceBox">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p id="emptySourceMsg">Is quality ya episode ka video link abhi add nahi hua hai.</p>
+            </div>
+        </div>
+
+        <!-- CUSTOM CONTROLS (SHOWN FOR DIRECT VIDEO SOURCES) -->
+        <div class="custom-controls" id="customControls">
+            <div class="seek-row">
+                <span class="time-lbl" id="curTimeLbl">0:00</span>
+                <input type="range" class="seek-bar" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+                <span class="time-lbl right" id="durTimeLbl">0:00</span>
+            </div>
+            <div class="ctrl-btn-row">
+                <div class="ctrl-left">
+                    <button type="button" class="c-btn icon-only" id="playPauseBtn" onclick="togglePlayPause()" aria-label="Play/Pause">
+                        <i class="fa-solid fa-play" id="playPauseIcon"></i>
+                    </button>
+                    <button type="button" class="c-btn" onclick="seekBy(-10)">-10s</button>
+                    <button type="button" class="c-btn" onclick="seekBy(10)">+10s</button>
+                </div>
+                <div class="ctrl-right">
+                    <button type="button" class="c-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+                    <button type="button" class="c-btn icon-only" onclick="toggleLock(true)" title="Lock Screen" aria-label="Lock Screen">
+                        <i class="fa-solid fa-lock"></i>
+                    </button>
+                    <button type="button" class="c-btn icon-only" onclick="toggleFullscreen()" title="Fullscreen" aria-label="Fullscreen">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- CONTENT -->
     <main class="details-area" id="detailsArea">
         <div class="top-meta-line">
             <div id="dubBadge"></div>
+            <div id="kindSignBadge"></div>
             <span class="lang-pill-info" id="langBadge">Hindi</span>
         </div>
 
         <h1 class="anime-title" id="dispAnime">Loading...</h1>
 
         <div class="ep-box">
-            <div class="ep-kicker" id="dispEpNum">EPISODE</div>
+            <div class="ep-kicker-row">
+                <span class="ep-kicker" id="dispEpNum">EPISODE</span>
+                <span class="season-mini-tag" id="dispSeasonTag">SEASON 1</span>
+            </div>
             <h2 class="ep-heading" id="dispEpTitle">Please wait...</h2>
         </div>
 
-        <!-- HALF-SCREEN LAST WATCHED & TOUCH LOCK -->
         <div class="half-row">
             <a href="#" class="half-btn muted-btn" id="lastWatchedBtn">
                 <small><i class="fa-solid fa-clock-rotate-left"></i> Last Watched</small>
@@ -388,19 +620,16 @@
             </button>
         </div>
 
-        <!-- LANGUAGE OPTIONS (SHOWN ONLY IF MULTIPLE LANGUAGES EXIST) -->
         <div class="group-block" id="multiLangBlock" style="display:none;">
             <p class="group-label">Language</p>
             <div class="chip-row" id="langChips"></div>
         </div>
 
-        <!-- QUALITY OPTIONS -->
         <div class="group-block" id="qualityBlock" style="display:none;">
             <p class="group-label">Quality</p>
             <div class="chip-row" id="qualityChips"></div>
         </div>
 
-        <!-- ACTION BUTTONS -->
         <div class="actions-grid">
             <button type="button" class="act-card-btn" id="likeBtn" onclick="toggleLike()">
                 <i class="fa-solid fa-heart"></i>
@@ -420,7 +649,6 @@
             </button>
         </div>
 
-        <!-- UP NEXT -->
         <p class="group-label" id="nextHeading" style="display:none;">Up Next</p>
         <a href="#" class="next-box" id="nextBox" style="display:none;">
             <img src="" id="nextThumb" alt="Next">
@@ -437,13 +665,43 @@
         const FALLBACK_IMG = "https://i.postimg.cc/fy1PC8rh/season-3.jpg";
         const params = new URLSearchParams(window.location.search);
         const aId = params.get("id");
+        const sParam = params.get("s");
         const epParam = params.get("ep");
 
         let anime = null;
+        let currentSeasonIdx = 0;
+        let currentSeasonName = "Season 1";
         let currentEp = null;
-        let epList = [];
         let sources = [];
         let activeIdx = 0;
+        let speedIdx = 0;
+        const speeds = [1, 1.25, 1.5, 0.75];
+
+        function getEntryKind(seasonName, ep) {
+            const sText = String(seasonName || "").toLowerCase();
+            const tText = String((ep && ep.title) || "").toLowerCase();
+            const numText = String((ep && ep.epNum) || "").toLowerCase();
+
+            if (ep && (ep.type === "movie" || ep.isMovie)) return "movie";
+            if (sText.includes("movie") || tText.includes("full movie") || /\bmovie\b/.test(tText)) return "movie";
+
+            if (ep && (ep.type === "special" || ep.isSpecial)) return "special";
+            if (sText.includes("special") || sText.includes("ova") || tText.includes("special") || tText.includes("ova") || numText.startsWith("sp") || numText.startsWith("ova")) {
+                return "special";
+            }
+            return "episode";
+        }
+
+        function renderKindSign(kind) {
+            const box = document.getElementById("kindSignBadge");
+            if (kind === "movie") {
+                box.innerHTML = `<span class="kind-sign sign-movie"><i class="fa-solid fa-clapperboard"></i> Movie</span>`;
+            } else if (kind === "special") {
+                box.innerHTML = `<span class="kind-sign sign-special"><i class="fa-solid fa-sparkles"></i> Special Episode</span>`;
+            } else {
+                box.innerHTML = `<span class="kind-sign sign-episode"><i class="fa-solid fa-tv"></i> Episode</span>`;
+            }
+        }
 
         function getDubType(id, fallback) {
             if (typeof animeIndoData !== "undefined" && Array.isArray(animeIndoData.allAnimes)) {
@@ -464,18 +722,23 @@
             }
         }
 
+        function buildEpUrl(sIdx, epNum) {
+            return `stream.html?id=${encodeURIComponent(anime.id)}&s=${encodeURIComponent(sIdx)}&ep=${encodeURIComponent(epNum)}`;
+        }
+
         function updateLastWatchedUI() {
             const btn = document.getElementById("lastWatchedBtn");
             const label = document.getElementById("lastWatchedLabel");
             try {
                 const map = JSON.parse(localStorage.getItem("animeIndoLastEpByAnime") || "{}");
                 const prev = map[anime.id];
-                if (prev && String(prev.ep) !== String(currentEp.epNum)) {
+                const curKey = `S${currentSeasonIdx + 1}:${currentEp.epNum}`;
+                if (prev && prev.key !== curKey) {
                     btn.classList.remove("muted-btn");
-                    btn.href = `stream.html?id=${encodeURIComponent(anime.id)}&ep=${encodeURIComponent(prev.ep)}`;
-                    label.innerText = `EP ${prev.ep} • ${prev.epTitle}`;
-                } else if (prev && String(prev.ep) === String(currentEp.epNum)) {
-                    label.innerText = `Watching EP ${prev.ep}`;
+                    btn.href = buildEpUrl(prev.sIdx ?? 0, prev.ep);
+                    label.innerText = `${prev.sCode || "S1"} EP ${prev.ep} • ${prev.epTitle}`;
+                } else if (prev && prev.key === curKey) {
+                    label.innerText = `Watching ${prev.sCode || "S1"} EP ${prev.ep}`;
                 } else {
                     label.innerText = "First time watching";
                 }
@@ -486,15 +749,27 @@
 
         function saveCurrentHistory() {
             if (!anime || !currentEp) return;
+            const sCode = `S${currentSeasonIdx + 1}`;
+            const epDisplayTitle = (currentEp.title && currentEp.title.trim())
+                ? currentEp.title.trim()
+                : `${sCode} Episode ${currentEp.epNum}`;
             try {
                 localStorage.setItem("animeIndoContinue", JSON.stringify({
                     id: anime.id,
                     title: anime.title,
+                    sIdx: currentSeasonIdx,
+                    sCode,
                     ep: currentEp.epNum,
-                    epTitle: currentEp.title
+                    epTitle: epDisplayTitle
                 }));
                 const map = JSON.parse(localStorage.getItem("animeIndoLastEpByAnime") || "{}");
-                map[anime.id] = { ep: currentEp.epNum, epTitle: currentEp.title };
+                map[anime.id] = {
+                    key: `${sCode}:${currentEp.epNum}`,
+                    sIdx: currentSeasonIdx,
+                    sCode,
+                    ep: currentEp.epNum,
+                    epTitle: epDisplayTitle
+                };
                 localStorage.setItem("animeIndoLastEpByAnime", JSON.stringify(map));
             } catch (e) {}
         }
@@ -507,6 +782,13 @@
                 return url;
             }
             return raw;
+        }
+
+        function formatTime(sec) {
+            if (!isFinite(sec) || sec < 0) return "0:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? "0" : ""}${s}`;
         }
 
         function selectSource(index) {
@@ -526,30 +808,124 @@
                 c.classList.toggle("active", i === activeIdx);
             });
 
+            const stage = document.getElementById("playerStage");
             const iframe = document.getElementById("embedPlayer");
             const video = document.getElementById("directPlayer");
+            const controls = document.getElementById("customControls");
+            const emptyBox = document.getElementById("emptySourceBox");
+            const modeBadge = document.getElementById("sourceModeBadge");
             const url = (s.url || "").trim();
 
             if (!url) {
+                video.pause();
                 iframe.src = "about:blank";
-                iframe.style.display = "block";
+                iframe.style.display = "none";
                 video.style.display = "none";
-                document.getElementById("openSourceBtn").onclick = () => alert("Is episode ka link abhi add nahi hua hai.");
+                controls.classList.remove("active");
+                stage.classList.remove("embed-mode");
+                modeBadge.innerText = `${qual} • UNAVAILABLE`;
+                document.getElementById("emptySourceMsg").innerText = `${qual} ka video link abhi add nahi hua hai.`;
+                emptyBox.classList.add("show");
+                document.getElementById("openSourceBtn").onclick = () => alert("Is quality ka link abhi add nahi hua hai.");
                 return;
             }
 
-            const isVideoFile = s.type === "mp4" || /\.(mp4|webm|m3u8)(\?.*)?$/i.test(url);
+            emptyBox.classList.remove("show");
+            const isVideoFile = s.type === "mp4" || /\.(mp4|webm|m3u8|mkv)(\?.*)?$/i.test(url);
+
             if (isVideoFile) {
+                iframe.src = "about:blank";
                 iframe.style.display = "none";
                 video.style.display = "block";
+                stage.classList.remove("embed-mode");
+                controls.classList.add("active");
+                modeBadge.innerText = `CUSTOM PLAYER • ${qual}`;
                 video.src = url;
+                video.playbackRate = speeds[speedIdx];
+                document.getElementById("playPauseIcon").className = "fa-solid fa-play";
                 document.getElementById("openSourceBtn").onclick = () => window.open(url, "_blank");
             } else {
                 video.pause();
+                video.removeAttribute("src");
                 video.style.display = "none";
+                controls.classList.remove("active");
+                stage.classList.add("embed-mode");
                 iframe.style.display = "block";
+                modeBadge.innerText = `HOST EMBED • ${qual}`;
                 iframe.src = normalizeUrl(url);
                 document.getElementById("openSourceBtn").onclick = () => window.open(url.replace("/preview", "/view"), "_blank");
+            }
+        }
+
+        function setupDirectPlayerEvents() {
+            const video = document.getElementById("directPlayer");
+            const seekBar = document.getElementById("seekBar");
+            const curLbl = document.getElementById("curTimeLbl");
+            const durLbl = document.getElementById("durTimeLbl");
+            const icon = document.getElementById("playPauseIcon");
+
+            video.addEventListener("loadedmetadata", () => {
+                seekBar.max = video.duration || 100;
+                durLbl.innerText = formatTime(video.duration);
+            });
+
+            video.addEventListener("timeupdate", () => {
+                if (!seekBar.dragging) {
+                    seekBar.value = video.currentTime || 0;
+                }
+                curLbl.innerText = formatTime(video.currentTime);
+            });
+
+            video.addEventListener("play", () => {
+                icon.className = "fa-solid fa-pause";
+            });
+
+            video.addEventListener("pause", () => {
+                icon.className = "fa-solid fa-play";
+            });
+
+            seekBar.addEventListener("input", () => {
+                seekBar.dragging = true;
+                curLbl.innerText = formatTime(Number(seekBar.value));
+            });
+
+            seekBar.addEventListener("change", () => {
+                video.currentTime = Number(seekBar.value);
+                seekBar.dragging = false;
+            });
+        }
+
+        function togglePlayPause() {
+            const video = document.getElementById("directPlayer");
+            if (video.style.display === "none") return;
+            if (video.paused) video.play().catch(() => {});
+            else video.pause();
+        }
+
+        function seekBy(delta) {
+            const video = document.getElementById("directPlayer");
+            if (video.style.display === "none") return;
+            video.currentTime = Math.max(0, Math.min(video.duration || 0, (video.currentTime || 0) + delta));
+        }
+
+        function cycleSpeed() {
+            const video = document.getElementById("directPlayer");
+            speedIdx = (speedIdx + 1) % speeds.length;
+            video.playbackRate = speeds[speedIdx];
+            document.getElementById("speedBtn").innerText = `${speeds[speedIdx]}x`;
+        }
+
+        function toggleFullscreen() {
+            const wrap = document.getElementById("playerWrap");
+            const target = document.getElementById("directPlayer").style.display !== "none"
+                ? document.getElementById("directPlayer")
+                : wrap;
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            } else if (target.requestFullscreen) {
+                target.requestFullscreen().catch(() => {});
+            } else if (target.webkitEnterFullscreen) {
+                target.webkitEnterFullscreen();
             }
         }
 
@@ -568,12 +944,48 @@
             document.getElementById("lockOverlay").classList.toggle("active", Boolean(lock));
         }
 
+        function resolveSeasonAndEpisode(animeObj) {
+            const seasons = Array.isArray(animeObj && animeObj.seasons) ? animeObj.seasons : [];
+            if (!seasons.length) return null;
+
+            if (sParam !== null && sParam !== "") {
+                const parsedS = Number(sParam);
+                if (!Number.isNaN(parsedS) && seasons[parsedS]) {
+                    const sEps = seasons[parsedS].episodes || [];
+                    const matchedEp = sEps.find(e => String(e.epNum) === String(epParam));
+                    if (matchedEp) {
+                        return { sIdx: parsedS, seasonName: seasons[parsedS].seasonName || `Season ${parsedS + 1}`, ep: matchedEp };
+                    }
+                    if (sEps[0]) {
+                        return { sIdx: parsedS, seasonName: seasons[parsedS].seasonName || `Season ${parsedS + 1}`, ep: sEps[0] };
+                    }
+                }
+            }
+
+            if (epParam !== null && epParam !== "") {
+                for (let i = 0; i < seasons.length; i++) {
+                    const sEps = seasons[i].episodes || [];
+                    const found = sEps.find(e => String(e.epNum) === String(epParam));
+                    if (found) {
+                        return { sIdx: i, seasonName: seasons[i].seasonName || `Season ${i + 1}`, ep: found };
+                    }
+                }
+            }
+
+            for (let i = 0; i < seasons.length; i++) {
+                const sEps = seasons[i].episodes || [];
+                if (sEps[0]) {
+                    return { sIdx: i, seasonName: seasons[i].seasonName || `Season ${i + 1}`, ep: sEps[0] };
+                }
+            }
+            return null;
+        }
+
         function init() {
             anime = (typeof animeMasterDB !== "undefined") ? animeMasterDB.find(x => x.id === aId) : null;
-            epList = anime && Array.isArray(anime.seasons) ? anime.seasons.flatMap(s => s.episodes || []) : [];
-            currentEp = epList.find(e => String(e.epNum) === String(epParam)) || epList[0] || null;
+            const resolved = anime ? resolveSeasonAndEpisode(anime) : null;
 
-            if (!anime || !currentEp) {
+            if (!anime || !resolved || !resolved.ep) {
                 document.getElementById("detailsArea").innerHTML = `
                     <div style="text-align:center;padding:50px 16px;">
                         <h3>Episode Not Found</h3>
@@ -583,15 +995,32 @@
                 return;
             }
 
-            document.title = `${anime.title} — ${currentEp.title}`;
-            document.getElementById("blurBG").style.backgroundImage = `url('${anime.bgPoster || FALLBACK_IMG}')`;
+            currentSeasonIdx = resolved.sIdx;
+            currentSeasonName = resolved.seasonName;
+            currentEp = resolved.ep;
+
+            const kind = getEntryKind(currentSeasonName, currentEp);
+            const sCode = `S${currentSeasonIdx + 1}`;
+            const epHeadingTitle = (currentEp.title && currentEp.title.trim())
+                ? currentEp.title.trim()
+                : (kind === "movie" ? `${anime.title} (Full Movie)` : `${sCode} Episode ${currentEp.epNum}`);
+
+            let kickerText = `EPISODE ${currentEp.epNum}`;
+            if (kind === "movie") kickerText = "FULL MOVIE";
+            else if (kind === "special") kickerText = isNaN(Number(currentEp.epNum)) ? `SPECIAL • ${currentEp.epNum}` : `SPECIAL EPISODE ${currentEp.epNum}`;
+
+            document.title = `${anime.title} — ${epHeadingTitle}`;
+            document.getElementById("blurBG").style.backgroundImage = `url('${currentEp.thumb || anime.bgPoster || FALLBACK_IMG}')`;
             document.getElementById("dispAnime").innerText = anime.title;
-            document.getElementById("dispEpNum").innerText = isNaN(currentEp.epNum) ? "SPECIAL" : `EPISODE ${currentEp.epNum}`;
-            document.getElementById("dispEpTitle").innerText = currentEp.title;
+            document.getElementById("dispEpNum").innerText = kickerText;
+            document.getElementById("dispSeasonTag").innerText = `${sCode} • ${currentSeasonName}`;
+            document.getElementById("dispEpTitle").innerText = epHeadingTitle;
 
             renderDubBadge(getDubType(anime.id, anime.dubType));
+            renderKindSign(kind);
             updateLastWatchedUI();
             saveCurrentHistory();
+            setupDirectPlayerEvents();
 
             sources = Array.isArray(currentEp.sources) && currentEp.sources.length
                 ? currentEp.sources
@@ -628,18 +1057,24 @@
                 qChips.appendChild(btn);
             });
 
-            selectSource(0);
+            const firstWithUrl = sources.findIndex(s => s && (s.url || "").trim() !== "");
+            selectSource(firstWithUrl !== -1 ? firstWithUrl : 0);
 
-            const curIndex = epList.findIndex(e => String(e.epNum) === String(currentEp.epNum));
-            const next = curIndex !== -1 ? epList[curIndex + 1] : null;
+            const curSeasonEps = (anime.seasons[currentSeasonIdx] && anime.seasons[currentSeasonIdx].episodes) || [];
+            const curIndex = curSeasonEps.findIndex(e => e === currentEp);
+            const next = curIndex !== -1 ? curSeasonEps[curIndex + 1] : null;
             if (next) {
+                const nextKind = getEntryKind(currentSeasonName, next);
+                const nextTitle = (next.title && next.title.trim()) ? next.title.trim() : `${sCode} Episode ${next.epNum}`;
                 document.getElementById("nextHeading").style.display = "block";
                 const nextBox = document.getElementById("nextBox");
                 nextBox.style.display = "flex";
-                nextBox.href = `stream.html?id=${encodeURIComponent(anime.id)}&ep=${encodeURIComponent(next.epNum)}`;
+                nextBox.href = buildEpUrl(currentSeasonIdx, next.epNum);
                 document.getElementById("nextThumb").src = next.thumb || anime.bgPoster || FALLBACK_IMG;
-                document.getElementById("nextLabel").innerText = isNaN(next.epNum) ? "UP NEXT" : `EPISODE ${next.epNum}`;
-                document.getElementById("nextTitle").innerText = next.title;
+                document.getElementById("nextLabel").innerText = nextKind === "movie"
+                    ? "UP NEXT • MOVIE"
+                    : (nextKind === "special" ? `UP NEXT • SPECIAL ${next.epNum}` : `${sCode} • EPISODE ${next.epNum}`);
+                document.getElementById("nextTitle").innerText = nextTitle;
             }
         }
 
@@ -663,4 +1098,4 @@
         window.addEventListener("DOMContentLoaded", init);
     </script>
 </body>
-</html>
+            </html>
