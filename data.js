@@ -53,6 +53,12 @@ const animeIndoData = {
         romCom: ["ranma-01", "fmt-01", "rag-01", "tomo-01", "ranma-old-01", "hori-01", "ashhfir-01"],
         highSchoolRomance: ["ashhfir-01", "polar-01", "lubtcn-01", "fmt-01"],
         protagonist: ["tr-01", "drs-01", "opm-01", "yamada-01"]
+        darkPsychological: ["lg-01", "brk-01", "cm-01"],
+mostRated: [
+    { id: "jjk-01", rateLabel: "9.80 Rate" },
+    { id: "yn-01", rateLabel: "9.65 Rate" },
+    { id: "cm-01", rateLabel: "9.50 Rate" }
+]
     },
 
     // 3. MASTER ANIME LIST (dubType: "official" | "fandub" | "remake")
