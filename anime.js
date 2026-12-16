@@ -633,7 +633,7 @@ const animeMasterDB = [
                     title: "5 Centimeters Per Second (Full Movie)",
                     thumb: "",
                     sources: [
-                        { quality: "1080p", lang: "Hindi Fan Dub", type: "embed", url: "" }
+                        { quality: "1080p", lang: "Hindi Fan Dub", type: "embed", url: "https://cinema8.com/video/xDZz2y0D" }
                     ]
                 }
             ]
