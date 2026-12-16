@@ -139,6 +139,22 @@ const animeIndoData = {
         { id: "tomo-01", title: "Tomo-chan is a Girl!!", poster: "https://i.postimg.cc/2ycDPjjH/MV5BMz-Qx-Mzg3N2Et-N2Mz-NC00ZTg0LWJh-NGYt-ZWU2Y2Rl-ZTg1MGNl-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg", episodes: "EP 13", dubType: "official", genres: ["Rom-Com", "Comedy"] },
         { id: "hori-01", title: "Horimiya", poster: "https://i.postimg.cc/RVptTcmH/MV5BNGFj-M2M0MTYt-M2Ix-Mi00MWQ0LWIy-NTYt-MGE0Yz-Ay-Mj-A1N2Zh-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "EP 13", dubType: "official", genres: ["Rom-Com", "High School"] },
         { id: "mdud-01", title: "My Dress up Darling", poster: "https://i.postimg.cc/RhG8Ngj5/MV5BYm-Jh-Yjgz-YTQt-Mz-Mx-Yi00NTky-LWI2MWIt-NTgx-Njk1Nz-U0Ym-Qz-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "EP 12", dubType: "official", genres: ["Rom-Com", "High School"] },
+        {
+    id: "takopi-01",
+    title: "Takopi's Original Sin",
+    poster: "https://i.postimg.cc/vZdzMVC5/MV5BYm-Rk-N2I1OGEt-OWM3Yi00Nj-Vi-LWJj-MDkt-YTNm-ZTMx-Yj-Bi-NTU3Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    episodes: "6 Eps",
+    dubType: "official",
+    genres: ["Dark Fantasy", "Dark Psychological", "Drama"]
+},
+{
+    id: "5cm-01",
+    title: "5 Centimeters Per Second",
+    poster: "https://i.postimg.cc/RZ6Brj5P/MV5BZTI5Yj-I2Nm-Ut-ZDdl-Ni00ZWY3LTkz-NTEt-N2Vi-Mj-Uy-Mm-Jj-ODZm-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    episodes: "Movie",
+    dubType: "fandub",
+    genres: ["Romance", "Drama", "Sad", "Protagonist"]
+            },
 
         // Protagonist
         { id: "tr-01", title: "Tokyo Revengers", poster: "https://i.postimg.cc/J4567YjQ/MV5BNGYz-Mj-Bh-MTMt-M2Q4YS00OGMy-LTk2ZWIt-YTg3MDk2YWIx-Nm-Vk-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "S3", dubType: "fandub", genres: ["Action", "Drama"] },
