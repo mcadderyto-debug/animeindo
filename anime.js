@@ -601,12 +601,12 @@ const animeMasterDB = [
         {
             seasonName: "Season 1",
             episodes: [
-                { epNum: 1, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
-                { epNum: 2, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
-                { epNum: 3, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
-                { epNum: 4, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
-                { epNum: 5, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
-                { epNum: 6, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] }
+                { epNum: 1, title: "To You in 2016", thumb: "https://i.postimg.cc/7YRwsSQw/Video-Capture-20261216-165844.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/5_6262449341366015790.mp4" }] },
+                { epNum: 2, title: "Takopi's Salvation", thumb: "https://i.postimg.cc/HsF14djB/Video-Capture-20261216-165909.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://www.image2url.com/r2/default/videos/1797419698702-cdc69a77-e56c-4716-86cc-d1faf1c56776.mp4" }] },
+                { epNum: 3, title: "Takopi's Confession", thumb: "https://i.postimg.cc/PJc94QfC/Video-Capture-20261216-165920.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://www.image2url.com/r2/default/videos/1797419754601-61df2841-c945-4bcd-b625-39a7c1678b33.mp4" }] },
+                { epNum: 4, title: "Azuma-kun's Salvation", thumb: "https://i.postimg.cc/rpcbQmTS/Video-Capture-20261216-165947.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/4_6016881395056515551.mp4" }] },
+                { epNum: 5, title: "To You in 2022", thumb: "https://i.postimg.cc/HxkN1hVS/Video-Capture-20261216-170029.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/VID_20261216_163103_234.mp4" }] },
+                { epNum: 6, title: "To All of You in 2016", thumb: "https://i.postimg.cc/yYZbK9Yh/Video-Capture-20261216-170040.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/VID_20261216_163111_751.mp4" }] }
             ]
         }
     ]
