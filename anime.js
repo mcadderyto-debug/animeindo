@@ -583,5 +583,61 @@ const animeMasterDB = [
             ]
         }
     ]
+ },
+ {
+    id: "takopi-01",
+    title: "Takopi's Original Sin",
+    dubType: "official", // official | fandub | remake
+    languages: ["Hindi Official Dub"],
+    description: "Ek extraterrestrial creature Takopi earth par happiness failane aata hai, par uski mulakat ek aisi ladki se hoti hai jo gehre emotional aur psychological dukhon se guzar rahi hoti hai.",
+    bgPoster: "https://i.postimg.cc/vZdzMVC5/MV5BYm-Rk-N2I1OGEt-OWM3Yi00Nj-Vi-LWJj-MDkt-YTNm-ZTMx-Yj-Bi-NTU3Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    logo: "https://i.postimg.cc/y6MhXR1b/Aa5c-TYh2p8yur-FW3FQiu-Kc-LJSu-Z.png",
+    ageRating: "U/A 16+",
+    genres: ["Dark Fantasy", "Dark Psychological", "Drama"],
+    status: "Official Dub",
+    rating: "4.9",
+    votes: "2,400",
+    seasons: [
+        {
+            seasonName: "Season 1",
+            episodes: [
+                { epNum: 1, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                { epNum: 2, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                { epNum: 3, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                { epNum: 4, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                { epNum: 5, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] },
+                { epNum: 6, title: "", thumb: "", sources: [{ quality: "1080p", lang: "Hindi Official Dub", type: "embed", url: "" }] }
+            ]
+        }
+    ]
+},
+{
+    id: "5cm-01",
+    title: "5 Centimeters Per Second",
+    dubType: "fandub", // official | fandub | remake
+    languages: ["Hindi Fan Dub"],
+    description: "Takaki Tohno aur Akari Shinohara ki bachpan ki dosti, waqt aur dooriyon ke saath badalti yaadon aur bittersweet romance ki emotional kahani.",
+    bgPoster: "https://i.postimg.cc/RZ6Brj5P/MV5BZTI5Yj-I2Nm-Ut-ZDdl-Ni00ZWY3LTkz-NTEt-N2Vi-Mj-Uy-Mm-Jj-ODZm-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    logo: "https://i.postimg.cc/HsNqtBc0/5cm-per-second-logo-svg.png",
+    ageRating: "U/A 13+",
+    genres: ["Romance", "Drama", "Sad", "Protagonist"],
+    status: "Fan Dub",
+    rating: "4.8",
+    votes: "1,850",
+    seasons: [
+        {
+            seasonName: "Movie",
+            episodes: [
+                {
+                    epNum: 1,
+                    title: "5 Centimeters Per Second (Full Movie)",
+                    thumb: "",
+                    sources: [
+                        { quality: "1080p", lang: "Hindi Fan Dub", type: "embed", url: "" }
+                    ]
+                }
+            ]
+        }
+    ]
  }
 ];
