@@ -17,6 +17,7 @@
             --violet: #a855f7;
             --gold: #fbbf24;
             --emerald: #34d399;
+            --rose: #fb7185;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
@@ -276,16 +277,74 @@
             border: 1px solid rgba(52, 211, 153, 0.45);
         }
 
-        /* --- CATEGORY SECTIONS --- */
+        /* --- CATEGORY SECTIONS & COLOURFUL THEMES --- */
         .category-block {
-            margin-bottom: 22px;
+            --sec-bg: linear-gradient(135deg, rgba(18, 24, 46, 0.72), rgba(10, 14, 28, 0.85));
+            --sec-border: rgba(130, 170, 255, 0.18);
+            --sec-bar: linear-gradient(180deg, var(--cyan), var(--violet));
+            --sec-glow: rgba(56, 189, 248, 0.35);
+            margin: 0 12px 20px;
+            padding: 12px 0 14px;
+            border-radius: 20px;
+            background: var(--sec-bg);
+            border: 1px solid var(--sec-border);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+        }
+
+        .theme-cyan {
+            --sec-bg: linear-gradient(135deg, rgba(14, 116, 144, 0.24), rgba(15, 23, 42, 0.86));
+            --sec-border: rgba(56, 189, 248, 0.34);
+            --sec-bar: linear-gradient(180deg, #38bdf8, #0284c7);
+            --sec-glow: rgba(56, 189, 248, 0.55);
+        }
+
+        .theme-violet {
+            --sec-bg: linear-gradient(135deg, rgba(126, 34, 206, 0.26), rgba(17, 24, 39, 0.88));
+            --sec-border: rgba(192, 132, 252, 0.36);
+            --sec-bar: linear-gradient(180deg, #c084fc, #7e22ce);
+            --sec-glow: rgba(168, 85, 247, 0.55);
+        }
+
+        .theme-gold {
+            --sec-bg: linear-gradient(135deg, rgba(180, 83, 9, 0.25), rgba(20, 18, 28, 0.88));
+            --sec-border: rgba(251, 191, 36, 0.38);
+            --sec-bar: linear-gradient(180deg, #fde047, #d97706);
+            --sec-glow: rgba(251, 191, 36, 0.55);
+        }
+
+        .theme-emerald {
+            --sec-bg: linear-gradient(135deg, rgba(4, 120, 87, 0.25), rgba(12, 22, 30, 0.88));
+            --sec-border: rgba(52, 211, 153, 0.36);
+            --sec-bar: linear-gradient(180deg, #6ee7b7, #059669);
+            --sec-glow: rgba(52, 211, 153, 0.55);
+        }
+
+        .theme-crimson {
+            --sec-bg: linear-gradient(135deg, rgba(159, 18, 57, 0.26), rgba(22, 12, 24, 0.88));
+            --sec-border: rgba(251, 113, 133, 0.36);
+            --sec-bar: linear-gradient(180deg, #fb7185, #be123c);
+            --sec-glow: rgba(251, 113, 133, 0.55);
+        }
+
+        .theme-indigo {
+            --sec-bg: linear-gradient(135deg, rgba(67, 56, 202, 0.26), rgba(14, 17, 36, 0.88));
+            --sec-border: rgba(129, 140, 248, 0.36);
+            --sec-bar: linear-gradient(180deg, #818cf8, #4338ca);
+            --sec-glow: rgba(129, 140, 248, 0.55);
+        }
+
+        .theme-rose {
+            --sec-bg: linear-gradient(135deg, rgba(190, 24, 93, 0.24), rgba(24, 13, 25, 0.88));
+            --sec-border: rgba(244, 114, 182, 0.36);
+            --sec-bar: linear-gradient(180deg, #f472b6, #db2777);
+            --sec-glow: rgba(244, 114, 182, 0.55);
         }
 
         .category-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 16px 10px;
+            padding: 0 14px 10px;
         }
 
         .category-title {
@@ -301,8 +360,8 @@
             width: 4px;
             height: 16px;
             border-radius: 99px;
-            background: linear-gradient(180deg, var(--cyan), var(--violet));
-            box-shadow: 0 0 10px var(--cyan);
+            background: var(--sec-bar);
+            box-shadow: 0 0 12px var(--sec-glow);
         }
 
         .see-all-link {
@@ -316,7 +375,7 @@
             display: flex;
             gap: 12px;
             overflow-x: auto;
-            padding: 0 16px 4px;
+            padding: 0 14px 4px;
             scrollbar-width: none;
         }
 
@@ -385,6 +444,21 @@
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+        }
+
+        .rate-pill {
+            margin-top: 5px;
+            align-self: flex-start;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 7px;
+            background: rgba(251, 191, 36, 0.16);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         /* --- BOTTOM FLOATING GLASS NAV --- */
@@ -526,7 +600,7 @@
     </section>
 
     <!-- CONTINUE WATCHING (DYNAMIC FROM LOCALSTORAGE) -->
-    <section class="category-block" id="continueSection" style="display:none;">
+    <section class="category-block theme-cyan" id="continueSection" style="display:none;">
         <div class="category-header">
             <h2 class="category-title"><span class="accent-bar"></span>Continue Watching</h2>
         </div>
@@ -587,10 +661,30 @@
             return animeIndoData.allAnimes.find(a => a.id === id) || null;
         }
 
-        function createAnimeCard(anime) {
+        function formatRateText(entry, anime) {
+            if (entry && typeof entry === "object" && entry.rateLabel) {
+                return entry.rateLabel;
+            }
+            if (entry && typeof entry === "object" && entry.rate !== undefined) {
+                return `${entry.rate} Rate`;
+            }
+            if (anime && anime.rateLabel) {
+                return anime.rateLabel;
+            }
+            if (anime && anime.rate !== undefined) {
+                return `${anime.rate} Rate`;
+            }
+            return "9.50 Rate";
+        }
+
+        function createAnimeCard(anime, options = {}) {
             const card = document.createElement("a");
             card.className = "anime-card";
             card.href = `anime.html?id=${encodeURIComponent(anime.id)}`;
+            const rateHtml = options.showRate
+                ? `<div class="rate-pill"><i class="fa-solid fa-star"></i><span>[${options.rateText}]</span></div>`
+                : "";
+
             card.innerHTML = `
                 <div class="poster-box">
                     <div class="poster-top-badge">${getDubBadgeHTML(anime.dubType)}</div>
@@ -598,6 +692,7 @@
                     ${anime.episodes ? `<span class="poster-ep-pill">${anime.episodes}</span>` : ""}
                 </div>
                 <div class="card-title">${anime.title}</div>
+                ${rateHtml}
             `;
             return card;
         }
@@ -678,36 +773,50 @@
             const container = document.getElementById("categoriesContainer");
             container.innerHTML = "";
 
-            const sectionLabels = {
-                todayNewEpisode: "Latest Drops & Syncs",
-                newAnime: "New Fantasy & Dubs",
-                trendingNow: "Trending Now",
-                darkFantasy: "Dark Fantasy",
-                animeFilm: "Anime Films",
-                romCom: "Rom-Com & Classics",
-                highSchoolRomance: "High School Romance",
-                protagonist: "Iconic Protagonists"
-            };
+            const sectionConfigs = [
+                { key: "todayNewEpisode", label: "Latest Drops & Syncs", theme: "theme-cyan" },
+                { key: "newAnime", label: "New Fantasy & Dubs", theme: "theme-violet" },
+                { key: "trendingNow", label: "Trending Now", theme: "theme-gold" },
+                { key: "animeFilm", label: "Anime Films", theme: "theme-emerald" },
+                { key: "darkFantasy", label: "Dark Fantasy", theme: "theme-crimson" },
+                { key: "darkPsychological", label: "Dark Psychological", theme: "theme-indigo" },
+                { key: "romCom", label: "Rom-Com & Classics", theme: "theme-rose" },
+                { key: "highSchoolRomance", label: "High School Romance", theme: "theme-cyan" },
+                { key: "protagonist", label: "Iconic Protagonists", theme: "theme-violet" },
+                { key: "mostRated", label: "Most Rated", theme: "theme-gold", showRate: true }
+            ];
 
             const sections = animeIndoData.sections || {};
-            Object.keys(sectionLabels).forEach(key => {
-                const ids = sections[key] || [];
-                const items = ids.map(findAnimeById).filter(Boolean);
-                if (!items.length) return;
+            sectionConfigs.forEach(cfg => {
+                const rawEntries = sections[cfg.key] || [];
+                const pairs = rawEntries
+                    .map(entry => {
+                        const id = typeof entry === "string" ? entry : (entry && entry.id);
+                        const anime = findAnimeById(id);
+                        return anime ? { entry, anime } : null;
+                    })
+                    .filter(Boolean);
+
+                if (!pairs.length) return;
 
                 const block = document.createElement("section");
-                block.className = "category-block";
+                block.className = `category-block ${cfg.theme}`;
                 block.innerHTML = `
                     <div class="category-header">
-                        <h2 class="category-title"><span class="accent-bar"></span>${sectionLabels[key]}</h2>
+                        <h2 class="category-title"><span class="accent-bar"></span>${cfg.label}</h2>
                         <a href="browse.html" class="see-all-link">Browse All</a>
                     </div>
-                    <div class="cards-row" id="row-${key}"></div>
+                    <div class="cards-row" id="row-${cfg.key}"></div>
                 `;
                 container.appendChild(block);
 
                 const row = block.querySelector(".cards-row");
-                items.forEach(item => row.appendChild(createAnimeCard(item)));
+                pairs.forEach(({ entry, anime }) => {
+                    row.appendChild(createAnimeCard(anime, {
+                        showRate: Boolean(cfg.showRate),
+                        rateText: formatRateText(entry, anime)
+                    }));
+                });
             });
         }
 
@@ -757,4 +866,4 @@
         });
     </script>
 </body>
-</html>
+        </html>
