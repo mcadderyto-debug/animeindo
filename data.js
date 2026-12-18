@@ -52,7 +52,25 @@ const animeIndoData = {
         animeFilm: ["takopi-01", "sg-01", "ttseog-01", "yn-01", "asv-01", "pancreas-01"],
         romCom: ["ranma-01", "fmt-01", "rag-01", "tomo-01", "ranma-old-01", "hori-01", "ashhfir-01"],
         highSchoolRomance: ["ashhfir-01", "polar-01", "lubtcn-01", "fmt-01"],
-        protagonist: ["tr-01", "drs-01", "opm-01", "yamada-01"]
+        protagonist: ["tr-01", "drs-01", "opm-01", "yamada-01"],
+        upcoming: ["wbu-01"]
+    },
+
+    // 2B. UPCOMING ANIME DETAILS (release ke waqt sections.upcoming se id hata do)
+    upcomingMeta: {
+        "wbu-01": {
+            id: "wbu-01",
+            title: "Window Between Us",
+            poster: "https://i.postimg.cc/wBcf8GZc/filters-quality(95)format(webp).png",
+            logo: "https://i.postimg.cc/x87g3DND/Window-between-us-logo-svg.png",
+            releaseYear: "2027",
+            releaseDate: "2027 (TBA)",
+            dubLabel: "Official Hindi",
+            dubType: "official",
+            genres: ["Adventure", "Supernatural", "Sci-Fi", "Drama"],
+            statusText: "Upcoming • Official Hindi Dub",
+            description: "Ek anokhi sci-fi aur supernatural adventure kahani jisme do duniyaon ke beech khuli ek window waqt aur rishton ko badal deti hai."
+        }
     },
 
     // 3. MASTER ANIME LIST (dubType: "official" | "fandub" | "remake")
@@ -88,7 +106,7 @@ const animeIndoData = {
             dubType: "official",
             genres: ["Romance", "Drama", "Rom-Com", "Comedy", "Emotional", "Slice of Life"]
         },
-        
+
         // Trending & Others
         { id: "op-01", title: "One Piece", poster: "https://i.postimg.cc/1ty1XVfg/filters-quality(95)format(webp)-(1).jpg", episodes: "EP 1100+", dubType: "official", genres: ["Adventure", "Action"] },
         { id: "opm-01", title: "One-Punch Man", poster: "https://i.postimg.cc/kgykZXjT/MV5BNz-Mw-OGQ5MWIt-Nz-E3My00ZDYy-LTk4Nz-At-ZWIy-YWI0NTZh-Yz-Y0Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "S2", dubType: "official", genres: ["Action", "Comedy"] },
@@ -126,12 +144,12 @@ const animeIndoData = {
         { id: "pancreas-01", title: "I Want to Eat Your Pancreas", poster: "https://i.postimg.cc/pXrhypjv/let-me-eat-your-pancreas-2017-live-action-film-vs-i-want-to-v0-gpvnihogwke21.jpg", episodes: "Movie", dubType: "official", genres: ["Drama", "Romance"] },
         { id: "szm-01", title: "Suzume", poster: "https://i.postimg.cc/mrbmFYyh/91m-S9p-S8Nn-L.jpg", episodes: "Movie", dubType: "official", genres: ["Adventure", "Fantasy"] },
         {
-    id: "ttseog-01",
-    title: "The Tunnel to Summer, the Exit of Goodbyes",
-    poster: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
-    episodes: "Movie • 480p",
-    dubType: "fandub",
-    genres: ["Romance", "Drama", "Supernatural", "Emotional"]
+            id: "ttseog-01",
+            title: "The Tunnel to Summer, the Exit of Goodbyes",
+            poster: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+            episodes: "Movie • 480p",
+            dubType: "fandub",
+            genres: ["Romance", "Drama", "Supernatural", "Emotional"]
         },
 
         // Rom-Com & School
@@ -140,21 +158,21 @@ const animeIndoData = {
         { id: "hori-01", title: "Horimiya", poster: "https://i.postimg.cc/RVptTcmH/MV5BNGFj-M2M0MTYt-M2Ix-Mi00MWQ0LWIy-NTYt-MGE0Yz-Ay-Mj-A1N2Zh-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "EP 13", dubType: "official", genres: ["Rom-Com", "High School"] },
         { id: "mdud-01", title: "My Dress up Darling", poster: "https://i.postimg.cc/RhG8Ngj5/MV5BYm-Jh-Yjgz-YTQt-Mz-Mx-Yi00NTky-LWI2MWIt-NTgx-Njk1Nz-U0Ym-Qz-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "EP 12", dubType: "official", genres: ["Rom-Com", "High School"] },
         {
-    id: "takopi-01",
-    title: "Takopi's Original Sin",
-    poster: "https://i.postimg.cc/vZdzMVC5/MV5BYm-Rk-N2I1OGEt-OWM3Yi00Nj-Vi-LWJj-MDkt-YTNm-ZTMx-Yj-Bi-NTU3Xk-Ey-Xk-Fqc-Gc-V1.jpg",
-    episodes: "6 Eps",
-    dubType: "official",
-    genres: ["Dark Fantasy", "Dark Psychological", "Drama"]
-},
-{
-    id: "5cm-01",
-    title: "5 Centimeters Per Second",
-    poster: "https://i.postimg.cc/RZ6Brj5P/MV5BZTI5Yj-I2Nm-Ut-ZDdl-Ni00ZWY3LTkz-NTEt-N2Vi-Mj-Uy-Mm-Jj-ODZm-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
-    episodes: "Movie",
-    dubType: "fandub",
-    genres: ["Romance", "Drama", "Sad", "Protagonist"]
-            },
+            id: "takopi-01",
+            title: "Takopi's Original Sin",
+            poster: "https://i.postimg.cc/vZdzMVC5/MV5BYm-Rk-N2I1OGEt-OWM3Yi00Nj-Vi-LWJj-MDkt-YTNm-ZTMx-Yj-Bi-NTU3Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+            episodes: "6 Eps",
+            dubType: "official",
+            genres: ["Dark Fantasy", "Dark Psychological", "Drama"]
+        },
+        {
+            id: "5cm-01",
+            title: "5 Centimeters Per Second",
+            poster: "https://i.postimg.cc/RZ6Brj5P/MV5BZTI5Yj-I2Nm-Ut-ZDdl-Ni00ZWY3LTkz-NTEt-N2Vi-Mj-Uy-Mm-Jj-ODZm-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+            episodes: "Movie",
+            dubType: "fandub",
+            genres: ["Romance", "Drama", "Sad", "Protagonist"]
+        },
 
         // Protagonist
         { id: "tr-01", title: "Tokyo Revengers", poster: "https://i.postimg.cc/J4567YjQ/MV5BNGYz-Mj-Bh-MTMt-M2Q4YS00OGMy-LTk2ZWIt-YTg3MDk2YWIx-Nm-Vk-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "S3", dubType: "fandub", genres: ["Action", "Drama"] },
