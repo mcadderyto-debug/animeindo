@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AnimeIndo — Upcoming Anime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #06070d;
+            --bg-card: rgba(18, 22, 38, 0.78);
+            --glass-border: rgba(130, 170, 255, 0.18);
+            --cyan: #38bdf8;
+            --violet: #a855f7;
+            --gold: #fbbf24;
+            --emerald: #34d399;
+            --rose: #fb7185;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 70px 0;
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 18% 8%, rgba(168, 85, 247, 0.18), transparent 42%),
+                radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.15), transparent 45%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .back-home-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 60;
+            height: 40px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: rgba(10, 14, 26, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(130, 170, 255, 0.28);
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+        }
+
+        .back-home-btn i {
+            color: var(--cyan);
+        }
+
+        .poster-hero {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            overflow: hidden;
+            background: #0d1222;
+        }
+
+        .poster-hero img.hero-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .poster-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(6, 7, 13, 0.28) 0%,
+                rgba(6, 7, 13, 0.58) 55%,
+                var(--bg-deep) 100%
+            );
+        }
+
+        .hero-logo-wrap {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 44px;
+            z-index: 5;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-logo-wrap img {
+            max-height: 58px;
+            max-width: 240px;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.92));
+        }
+
+        .details-wrap {
+            padding: 0 16px;
+            margin-top: -28px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .anime-main-title {
+            margin: 0 0 10px 0;
+            font-family: 'Cinzel', serif;
+            font-size: 25px;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: 0.4px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+        }
+
+        .meta-chips {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .chip {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chip-upcoming {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: rgba(56, 189, 248, 0.42);
+            color: #bae6fd;
+        }
+
+        .chip-dub {
+            background: rgba(251, 191, 36, 0.16);
+            border-color: rgba(251, 191, 36, 0.42);
+            color: #fde68a;
+        }
+
+        .genre-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .genre-chip {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        /* --- SELECTABLE NOTE BOX DESIGNS --- */
+        .note-box {
+            position: relative;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .note-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .note-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-tag {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .note-body {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #e2e8f0;
+        }
+
+        /* Style 1: Advance (Cyan + Violet HUD) */
+        .style-advance {
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.24), rgba(88, 28, 135, 0.22) 60%, rgba(10, 14, 28, 0.92));
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.08);
+        }
+        .style-advance .note-title i { color: var(--cyan); }
+
+        /* Style 2: Romance (Rose + Pink Soft Glow) */
+        .style-romance {
+            background: linear-gradient(135deg, rgba(190, 24, 93, 0.26), rgba(131, 24, 67, 0.18) 55%, rgba(22, 12, 24, 0.92));
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(244, 114, 182, 0.1);
+        }
+        .style-romance .note-title i { color: var(--rose); }
+
+        /* Style 3: Dark Fantasy (Crimson + Obsidian) */
+        .style-dark-fantasy {
+            background: linear-gradient(145deg, rgba(127, 29, 29, 0.34), rgba(15, 10, 20, 0.94));
+            border: 1px solid rgba(248, 113, 113, 0.42);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), inset 0 0 26px rgba(220, 38, 38, 0.12);
+        }
+        .style-dark-fantasy .note-title i { color: #f87171; }
+
+        /* Style 4: Sci-Fi (Indigo + Electric Cyan) */
+        .style-sci-fi {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.34), rgba(8, 47, 73, 0.28) 55%, rgba(9, 13, 26, 0.94));
+            border: 1px solid rgba(129, 140, 248, 0.46);
+        }
+        .style-sci-fi .note-title i { color: #818cf8; }
+
+        /* Style 5: Emerald (Nature / Slice of Life) */
+        .style-emerald {
+            background: linear-gradient(135deg, rgba(6, 95, 70, 0.3), rgba(10, 22, 28, 0.92));
+            border: 1px solid rgba(52, 211, 153, 0.42);
+        }
+        .style-emerald .note-title i { color: var(--emerald); }
+
+        /* Style 6: Gold (Royal / Special Announcement) */
+        .style-gold {
+            background: linear-gradient(135deg, rgba(146, 64, 14, 0.3), rgba(20, 16, 12, 0.93));
+            border: 1px solid rgba(251, 191, 36, 0.46);
+        }
+        .style-gold .note-title i { color: var(--gold); }
+
+        /* --- RELEASE DATE CARD (BOTTOM) --- */
+        .release-date-card {
+            margin-top: 20px;
+            border-radius: 18px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(24, 30, 54, 0.9), rgba(11, 15, 28, 0.96));
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .release-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .release-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .release-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 70px 18px;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--cyan), var(--violet));
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="home.html" class="back-home-btn">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+
+    <div class="poster-hero">
+        <img id="heroPoster" class="hero-bg" src="" alt="Upcoming Poster">
+        <div class="poster-scrim"></div>
+        <div class="hero-logo-wrap" id="heroLogoWrap" style="display:none;">
+            <img id="heroLogo" src="" alt="Anime Logo">
+        </div>
+    </div>
+
+    <main class="details-wrap" id="mainContent">
+        <h1 class="anime-main-title" id="animeTitle">Loading...</h1>
+
+        <div class="meta-chips">
+            <span class="chip chip-upcoming"><i class="fa-solid fa-hourglass-half"></i> Upcoming</span>
+            <span class="chip chip-dub" id="dubChip"><i class="fa-solid fa-microphone-lines"></i> Official Hindi</span>
+        </div>
+
+        <div class="genre-tags" id="genreTags"></div>
+
+        <!-- BIG STORY NOTE BOX -->
+        <section class="note-box style-advance" id="storyNoteBox">
+            <div class="note-header">
+                <h2 class="note-title"><i class="fa-solid fa-book-open"></i> Story Note</h2>
+                <span class="note-tag" id="storyStyleTag">Advance</span>
+            </div>
+            <p class="note-body" id="storyNoteText"></p>
+        </section>
+
+        <!-- NEW SEASON NOTE BOX (SHOWN ONLY IF SEASON NOTE EXISTS) -->
+        <section class="note-box style-gold" id="seasonNoteBox" style="display:none;">
+            <div class="note-header">
+                <h2 class="note-title"><i class="fa-solid fa-clapperboard"></i> <span id="seasonNoteHeading">New Season Note</span></h2>
+                <span class="note-tag" id="seasonStyleTag">Gold</span>
+            </div>
+            <p class="note-body" id="seasonNoteText"></p>
+        </section>
+
+        <!-- RELEASE DATE AT THE BOTTOM -->
+        <section class="release-date-card">
+            <div>
+                <div class="release-label">Release Date</div>
+                <div class="release-value" id="releaseDateText">2027 (TBA)</div>
+            </div>
+            <div class="release-icon-box">
+                <i class="fa-regular fa-calendar-days"></i>
+            </div>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script>
+        const FALLBACK_POSTER = "https://i.postimg.cc/fy1PC8rh/season-3.jpg";
+        const ALLOWED_STYLES = ["advance", "romance", "dark-fantasy", "sci-fi", "emerald", "gold"];
+
+        function normalizeStyle(styleName, fallback = "advance") {
+            const clean = String(styleName || "").trim().toLowerCase().replace(/\s+/g, "-");
+            return ALLOWED_STYLES.includes(clean) ? clean : fallback;
+        }
+
+        function formatStyleLabel(styleKey) {
+            return styleKey
+                .split("-")
+                .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+                .join(" ");
+        }
+
+        function initUpcomingPage() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get("id");
+
+            const metaMap = (typeof animeIndoData !== "undefined" && animeIndoData.upcomingMeta) || {};
+            const item = id ? metaMap[id] : null;
+
+            if (!item) {
+                document.getElementById("mainContent").innerHTML = `
+                    <div class="empty-state">
+                        <h2 style="margin:0 0 8px;">Upcoming Anime Not Found</h2>
+                        <p style="color:#94a3b8;font-size:13px;margin:0;">Shayad yeh anime release ho chuka hai ya ID galat hai.</p>
+                        <a href="home.html" class="btn-home"><i class="fa-solid fa-house"></i> Back to Home</a>
+                    </div>
+                `;
+                return;
+            }
+
+            document.title = `${item.title} (Upcoming) — AnimeIndo`;
+
+            const posterEl = document.getElementById("heroPoster");
+            posterEl.src = item.poster || FALLBACK_POSTER;
+            posterEl.onerror = function () { this.src = FALLBACK_POSTER; };
+
+            if (item.logo) {
+                const logoWrap = document.getElementById("heroLogoWrap");
+                const logoEl = document.getElementById("heroLogo");
+                logoEl.src = item.logo;
+                logoEl.onerror = function () { logoWrap.style.display = "none"; };
+                logoWrap.style.display = "flex";
+            }
+
+            document.getElementById("animeTitle").innerText = item.title || "Upcoming Anime";
+            document.getElementById("dubChip").innerHTML =
+                `<i class="fa-solid fa-microphone-lines"></i> ${item.dubLabel || "Official Hindi"}`;
+
+            const genres = Array.isArray(item.genres) ? item.genres : [];
+            document.getElementById("genreTags").innerHTML = genres
+                .map(g => `<span class="genre-chip">${g}</span>`)
+                .join("");
+
+            // Story Note Box
+            const storyStyle = normalizeStyle(item.noteStyle || item.boxStyle, "advance");
+            const storyBox = document.getElementById("storyNoteBox");
+            storyBox.className = `note-box style-${storyStyle}`;
+            document.getElementById("storyStyleTag").innerText = formatStyleLabel(storyStyle);
+            document.getElementById("storyNoteText").innerText =
+                item.description || item.note || "Story details jald hi update ki jayengi.";
+
+            // New Season Note Box (optional)
+            const seasonNote = item.seasonNote || item.newSeasonNote || "";
+            if (seasonNote.trim()) {
+                const seasonStyle = normalizeStyle(item.seasonNoteStyle || item.boxStyle, "gold");
+                const seasonBox = document.getElementById("seasonNoteBox");
+                seasonBox.style.display = "block";
+                seasonBox.className = `note-box style-${seasonStyle}`;
+                document.getElementById("seasonNoteHeading").innerText =
+                    item.seasonNoteTitle || "New Season Note";
+                document.getElementById("seasonStyleTag").innerText = formatStyleLabel(seasonStyle);
+                document.getElementById("seasonNoteText").innerText = seasonNote.trim();
+            }
+
+            // Release Date
+            document.getElementById("releaseDateText").innerText =
+                item.releaseDate || item.releaseYear || "TBA";
+        }
+
+        window.addEventListener("DOMContentLoaded", initUpcomingPage);
+    </script>
+</body>
+</html>
