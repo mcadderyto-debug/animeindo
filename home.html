@@ -277,6 +277,12 @@
             border: 1px solid rgba(52, 211, 153, 0.45);
         }
 
+        .year-badge {
+            background: rgba(56, 189, 248, 0.2);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.48);
+        }
+
         /* --- CATEGORY SECTIONS & COLOURFUL THEMES --- */
         .category-block {
             --sec-bg: linear-gradient(135deg, rgba(18, 24, 46, 0.72), rgba(10, 14, 28, 0.85));
@@ -661,6 +667,11 @@
             return animeIndoData.allAnimes.find(a => a.id === id) || null;
         }
 
+        function findUpcomingById(id) {
+            if (typeof animeIndoData === "undefined" || !animeIndoData.upcomingMeta) return null;
+            return animeIndoData.upcomingMeta[id] || null;
+        }
+
         function formatRateText(entry, anime) {
             if (entry && typeof entry === "object" && entry.rateLabel) {
                 return entry.rateLabel;
@@ -678,18 +689,28 @@
         }
 
         function createAnimeCard(anime, options = {}) {
+            const isUpcoming = Boolean(options.isUpcoming);
             const card = document.createElement("a");
             card.className = "anime-card";
-            card.href = `anime.html?id=${encodeURIComponent(anime.id)}`;
+            card.href = isUpcoming
+                ? `upcoming.html?id=${encodeURIComponent(anime.id)}`
+                : `anime.html?id=${encodeURIComponent(anime.id)}`;
+
+            const topBadgeHtml = isUpcoming
+                ? `<span class="dub-badge year-badge"><i class="fa-regular fa-calendar"></i> ${anime.releaseYear || "2027"}</span>`
+                : getDubBadgeHTML(anime.dubType);
+
             const rateHtml = options.showRate
                 ? `<div class="rate-pill"><i class="fa-solid fa-star"></i><span>[${options.rateText}]</span></div>`
                 : "";
 
+            const bottomPillText = isUpcoming ? "" : anime.episodes;
+
             card.innerHTML = `
                 <div class="poster-box">
-                    <div class="poster-top-badge">${getDubBadgeHTML(anime.dubType)}</div>
+                    <div class="poster-top-badge">${topBadgeHtml}</div>
                     <img src="${anime.poster || FALLBACK_IMG}" alt="${anime.title}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">
-                    ${anime.episodes ? `<span class="poster-ep-pill">${anime.episodes}</span>` : ""}
+                    ${bottomPillText ? `<span class="poster-ep-pill">${bottomPillText}</span>` : ""}
                 </div>
                 <div class="card-title">${anime.title}</div>
                 ${rateHtml}
@@ -783,7 +804,8 @@
                 { key: "romCom", label: "Rom-Com & Classics", theme: "theme-rose" },
                 { key: "highSchoolRomance", label: "High School Romance", theme: "theme-cyan" },
                 { key: "protagonist", label: "Iconic Protagonists", theme: "theme-violet" },
-                { key: "mostRated", label: "Most Rated", theme: "theme-gold", showRate: true }
+                { key: "mostRated", label: "Most Rated", theme: "theme-gold", showRate: true },
+                { key: "upcoming", label: "Upcoming", theme: "theme-indigo", isUpcoming: true }
             ];
 
             const sections = animeIndoData.sections || {};
@@ -792,7 +814,9 @@
                 const pairs = rawEntries
                     .map(entry => {
                         const id = typeof entry === "string" ? entry : (entry && entry.id);
-                        const anime = findAnimeById(id);
+                        const anime = cfg.isUpcoming
+                            ? (findUpcomingById(id) || findAnimeById(id))
+                            : findAnimeById(id);
                         return anime ? { entry, anime } : null;
                     })
                     .filter(Boolean);
@@ -804,7 +828,7 @@
                 block.innerHTML = `
                     <div class="category-header">
                         <h2 class="category-title"><span class="accent-bar"></span>${cfg.label}</h2>
-                        <a href="browse.html" class="see-all-link">Browse All</a>
+                        ${cfg.isUpcoming ? "" : `<a href="browse.html" class="see-all-link">Browse All</a>`}
                     </div>
                     <div class="cards-row" id="row-${cfg.key}"></div>
                 `;
@@ -814,7 +838,8 @@
                 pairs.forEach(({ entry, anime }) => {
                     row.appendChild(createAnimeCard(anime, {
                         showRate: Boolean(cfg.showRate),
-                        rateText: formatRateText(entry, anime)
+                        rateText: formatRateText(entry, anime),
+                        isUpcoming: Boolean(cfg.isUpcoming)
                     }));
                 });
             });
@@ -866,4 +891,4 @@
         });
     </script>
 </body>
-        </html>
+    </html>
