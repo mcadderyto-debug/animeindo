@@ -176,6 +176,17 @@ const animeMasterDB = [
                                 url: "https://app.videas.com/share/jdlBaO5qyUkX3B_cfeHep8Rr3_cn7F7W6_kNLzzV6iI"
                             }
                         ]
+                    },
+                    {
+                        epNum: 12,
+                        title: "",
+                        thumb: "",
+                        sources: [
+                            { quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" },
+                            { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" },
+                            { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" },
+                            { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }
+                        ]
                     }
                 ]
             }
@@ -269,40 +280,40 @@ const animeMasterDB = [
         ]
     },
     {
-    id: "ranma-old-01",
-    title: "Ranma ½ (1989 Classic)",
-    dubType: "fandub",
-    languages: ["Hindi Fan Dub"],
-    description: "Classic 1989 Ranma ½ adventure with Hindi Fan Dub — Ranma Saotome ki martial arts aur comedy se bhari kahani.",
-    bgPoster: "https://i.postimg.cc/kgcYM54Q/images.jpg",
-    logo: "https://i.postimg.cc/xd850yBQ/images.png",
-    ageRating: "18+",
-    genres: ["Rom-Com", "Martial Arts", "Comedy"],
-    status: "Fan Dub",
-    rating: "4.8",
-    votes: "1,050",
-    seasons: [
-        {
-            seasonName: "Season 1",
-            episodes: [
-                {
-                    epNum: 1,
-                    title: "Episode 1 (Hindi Fan Dub)",
-                    thumb: "https://i.postimg.cc/bJBN78kS/Screenshot-20261129-144417-Video-Player.jpg",
-                    sources: [
-                        {
-                            quality: "1080p",
-                            lang: "Hindi Fan Dub",
-                            type: "mp4",
-                            url: "https://drive.google.com/uc?export=download&id=1soTrTNTIBOWoNMYqvt_c5QaERDRzLryu"
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
-},
-{
+        id: "ranma-old-01",
+        title: "Ranma ½ (1989 Classic)",
+        dubType: "fandub",
+        languages: ["Hindi Fan Dub"],
+        description: "Classic 1989 Ranma ½ adventure with Hindi Fan Dub — Ranma Saotome ki martial arts aur comedy se bhari kahani.",
+        bgPoster: "https://i.postimg.cc/kgcYM54Q/images.jpg",
+        logo: "https://i.postimg.cc/xd850yBQ/images.png",
+        ageRating: "18+",
+        genres: ["Rom-Com", "Martial Arts", "Comedy"],
+        status: "Fan Dub",
+        rating: "4.8",
+        votes: "1,050",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "Episode 1 (Hindi Fan Dub)",
+                        thumb: "https://i.postimg.cc/bJBN78kS/Screenshot-20261129-144417-Video-Player.jpg",
+                        sources: [
+                            {
+                                quality: "1080p",
+                                lang: "Hindi Fan Dub",
+                                type: "mp4",
+                                url: "https://drive.google.com/uc?export=download&id=1soTrTNTIBOWoNMYqvt_c5QaERDRzLryu"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
         id: "lubtcn-01",
         title: "Love Unseen Beneath The Clear Night",
         dubType: "official",
@@ -551,93 +562,93 @@ const animeMasterDB = [
         ]
     },
     {
-    id: "ttseog-01",
-    title: "The Tunnel to Summer, the Exit of Goodbyes",
-    dubType: "fandub",
-    languages: ["Hindi Fan Dub"],
-    description: "Kaoru Tono ek aisi mysterious tunnel ke baare mein sunta hai jo waqt aur ichhaon ko badal sakti hai—aur jab Anzu Hanashiro ke saath woh andar jaata hai, toh ek emotional aur supernatural safar shuru hota hai.",
-    bgPoster: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
-    logo: "https://i.postimg.cc/tT1C8N8F/zr3ty-Tafzh5RLo5AVQ4537v-MQA5.png",
-    ageRating: "U/A 13+",
-    genres: ["Romance", "Drama", "Supernatural", "Emotional"],
-    status: "Fan Dub",
-    rating: "4.8",
-    votes: "1,200",
-    seasons: [
-        {
-            seasonName: "Movie",
-            episodes: [
-                {
-                    epNum: 1,
-                    title: "The Tunnel to Summer, the Exit of Goodbyes (Full Movie)",
-                    thumb: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
-                    sources: [
-                        {
-                            quality: "480p",
-                            lang: "Hindi Fan Dub",
-                            type: "embed",
-                            url: "https://app.videas.com/share/f1t9aKzmBMsJGXvtvxazhQlEBRhDHazG2VoiGLVVywI"
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
- },
- {
-    id: "takopi-01",
-    title: "Takopi's Original Sin",
-    dubType: "official", // official | fandub | remake
-    languages: ["Hindi Official Dub"],
-    description: "Ek extraterrestrial creature Takopi earth par happiness failane aata hai, par uski mulakat ek aisi ladki se hoti hai jo gehre emotional aur psychological dukhon se guzar rahi hoti hai.",
-    bgPoster: "https://i.postimg.cc/vZdzMVC5/MV5BYm-Rk-N2I1OGEt-OWM3Yi00Nj-Vi-LWJj-MDkt-YTNm-ZTMx-Yj-Bi-NTU3Xk-Ey-Xk-Fqc-Gc-V1.jpg",
-    logo: "https://i.postimg.cc/y6MhXR1b/Aa5c-TYh2p8yur-FW3FQiu-Kc-LJSu-Z.png",
-    ageRating: "U/A 16+",
-    genres: ["Dark Fantasy", "Dark Psychological", "Drama"],
-    status: "Official Dub",
-    rating: "4.9",
-    votes: "2,400",
-    seasons: [
-        {
-            seasonName: "Season 1",
-            episodes: [
-                { epNum: 1, title: "To You in 2016 [special]", thumb: "https://i.postimg.cc/7YRwsSQw/Video-Capture-20261216-165844.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/5_6262449341366015790.mp4" }] },
-                { epNum: 2, title: "Takopi's Salvation", thumb: "https://i.postimg.cc/HsF14djB/Video-Capture-20261216-165909.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://www.image2url.com/r2/default/videos/1797419698702-cdc69a77-e56c-4716-86cc-d1faf1c56776.mp4" }] },
-                { epNum: 3, title: "Takopi's Confession", thumb: "https://i.postimg.cc/PJc94QfC/Video-Capture-20261216-165920.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://www.image2url.com/r2/default/videos/1797419754601-61df2841-c945-4bcd-b625-39a7c1678b33.mp4" }] },
-                { epNum: 4, title: "Azuma-kun's Salvation", thumb: "https://i.postimg.cc/rpcbQmTS/Video-Capture-20261216-165947.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/4_6016881395056515551.mp4" }] },
-                { epNum: 5, title: "To You in 2022", thumb: "https://i.postimg.cc/HxkN1hVS/Video-Capture-20261216-170029.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/VID_20261216_163103_234.mp4" }] },
-                { epNum: 6, title: "To All of You in 2016", thumb: "https://i.postimg.cc/yYZbK9Yh/Video-Capture-20261216-170040.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/VID_20261216_163111_751.mp4" }] }
-            ]
-        }
-    ]
-},
-{
-    id: "5cm-01",
-    title: "5 Centimeters Per Second",
-    dubType: "fandub", // official | fandub | remake
-    languages: ["Hindi Fan Dub"],
-    description: "Takaki Tohno aur Akari Shinohara ki bachpan ki dosti, waqt aur dooriyon ke saath badalti yaadon aur bittersweet romance ki emotional kahani.",
-    bgPoster: "https://i.postimg.cc/RZ6Brj5P/MV5BZTI5Yj-I2Nm-Ut-ZDdl-Ni00ZWY3LTkz-NTEt-N2Vi-Mj-Uy-Mm-Jj-ODZm-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
-    logo: "https://i.postimg.cc/HsNqtBc0/5cm-per-second-logo-svg.png",
-    ageRating: "U/A 13+",
-    genres: ["Romance", "Drama", "Sad", "Protagonist"],
-    status: "Fan Dub",
-    rating: "4.8",
-    votes: "1,850",
-    seasons: [
-        {
-            seasonName: "Movie",
-            episodes: [
-                {
-                    epNum: 1,
-                    title: "5 Centimeters Per Second (Full Movie)",
-                    thumb: "",
-                    sources: [
-                        { quality: "1080p", lang: "Hindi Fan Dub", type: "embed", url: "https://cinema8.com/video/xDZz2y0D" }
-                    ]
-                }
-            ]
-        }
-    ]
- }
+        id: "ttseog-01",
+        title: "The Tunnel to Summer, the Exit of Goodbyes",
+        dubType: "fandub",
+        languages: ["Hindi Fan Dub"],
+        description: "Kaoru Tono ek aisi mysterious tunnel ke baare mein sunta hai jo waqt aur ichhaon ko badal sakti hai—aur jab Anzu Hanashiro ke saath woh andar jaata hai, toh ek emotional aur supernatural safar shuru hota hai.",
+        bgPoster: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+        logo: "https://i.postimg.cc/tT1C8N8F/zr3ty-Tafzh5RLo5AVQ4537v-MQA5.png",
+        ageRating: "U/A 13+",
+        genres: ["Romance", "Drama", "Supernatural", "Emotional"],
+        status: "Fan Dub",
+        rating: "4.8",
+        votes: "1,200",
+        seasons: [
+            {
+                seasonName: "Movie",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "The Tunnel to Summer, the Exit of Goodbyes (Full Movie)",
+                        thumb: "https://i.postimg.cc/Qxqs4zHs/MV5BZTgw-OWZk-MTMt-Mzg3ZC00ZDcx-LWFi-OTIt-ZWJm-YTUw-Ym-Ux-Y2Vh-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+                        sources: [
+                            {
+                                quality: "480p",
+                                lang: "Hindi Fan Dub",
+                                type: "embed",
+                                url: "https://app.videas.com/share/f1t9aKzmBMsJGXvtvxazhQlEBRhDHazG2VoiGLVVywI"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: "takopi-01",
+        title: "Takopi's Original Sin",
+        dubType: "official", // official | fandub | remake
+        languages: ["Hindi Official Dub"],
+        description: "Ek extraterrestrial creature Takopi earth par happiness failane aata hai, par uski mulakat ek aisi ladki se hoti hai jo gehre emotional aur psychological dukhon se guzar rahi hoti hai.",
+        bgPoster: "https://i.postimg.cc/vZdzMVC5/MV5BYm-Rk-N2I1OGEt-OWM3Yi00Nj-Vi-LWJj-MDkt-YTNm-ZTMx-Yj-Bi-NTU3Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+        logo: "https://i.postimg.cc/y6MhXR1b/Aa5c-TYh2p8yur-FW3FQiu-Kc-LJSu-Z.png",
+        ageRating: "U/A 16+",
+        genres: ["Dark Fantasy", "Dark Psychological", "Drama"],
+        status: "Official Dub",
+        rating: "4.9",
+        votes: "2,400",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                episodes: [
+                    { epNum: 1, title: "To You in 2016 [special]", thumb: "https://i.postimg.cc/7YRwsSQw/Video-Capture-20261216-165844.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/5_6262449341366015790.mp4" }] },
+                    { epNum: 2, title: "Takopi's Salvation", thumb: "https://i.postimg.cc/HsF14djB/Video-Capture-20261216-165909.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://www.image2url.com/r2/default/videos/1797419698702-cdc69a77-e56c-4716-86cc-d1faf1c56776.mp4" }] },
+                    { epNum: 3, title: "Takopi's Confession", thumb: "https://i.postimg.cc/PJc94QfC/Video-Capture-20261216-165920.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://www.image2url.com/r2/default/videos/1797419754601-61df2841-c945-4bcd-b625-39a7c1678b33.mp4" }] },
+                    { epNum: 4, title: "Azuma-kun's Salvation", thumb: "https://i.postimg.cc/rpcbQmTS/Video-Capture-20261216-165947.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/4_6016881395056515551.mp4" }] },
+                    { epNum: 5, title: "To You in 2022", thumb: "https://i.postimg.cc/HxkN1hVS/Video-Capture-20261216-170029.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/VID_20261216_163103_234.mp4" }] },
+                    { epNum: 6, title: "To All of You in 2016", thumb: "https://i.postimg.cc/yYZbK9Yh/Video-Capture-20261216-170040.jpg", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "embed", url: "https://ik.imagekit.io/o78b15vvg/VID_20261216_163111_751.mp4" }] }
+                ]
+            }
+        ]
+    },
+    {
+        id: "5cm-01",
+        title: "5 Centimeters Per Second",
+        dubType: "fandub", // official | fandub | remake
+        languages: ["Hindi Fan Dub"],
+        description: "Takaki Tohno aur Akari Shinohara ki bachpan ki dosti, waqt aur dooriyon ke saath badalti yaadon aur bittersweet romance ki emotional kahani.",
+        bgPoster: "https://i.postimg.cc/RZ6Brj5P/MV5BZTI5Yj-I2Nm-Ut-ZDdl-Ni00ZWY3LTkz-NTEt-N2Vi-Mj-Uy-Mm-Jj-ODZm-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+        logo: "https://i.postimg.cc/HsNqtBc0/5cm-per-second-logo-svg.png",
+        ageRating: "U/A 13+",
+        genres: ["Romance", "Drama", "Sad", "Protagonist"],
+        status: "Fan Dub",
+        rating: "4.8",
+        votes: "1,850",
+        seasons: [
+            {
+                seasonName: "Movie",
+                episodes: [
+                    {
+                        epNum: 1,
+                        title: "5 Centimeters Per Second (Full Movie)",
+                        thumb: "",
+                        sources: [
+                            { quality: "1080p", lang: "Hindi Fan Dub", type: "embed", url: "https://cinema8.com/video/xDZz2y0D" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
 ];
