@@ -179,7 +179,7 @@ const animeMasterDB = [
                     },
                     {
                         epNum: 12,
-                        title: "",
+                        title: "Hold Me Tonight",
                         thumb: "",
                         sources: [
                             { quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" },
