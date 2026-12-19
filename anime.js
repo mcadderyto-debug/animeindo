@@ -180,9 +180,9 @@ const animeMasterDB = [
                     {
                         epNum: 12,
                         title: "Hold Me Tonight",
-                        thumb: "",
+                        thumb: "https://i.postimg.cc/nrZxvVSN/Video-Capture-20261220-002045.jpg",
                         sources: [
-                            { quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" },
+                            { quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "https://app.videas.com/share/-yT3DMrevxEJwFqISigjRDNIqnM9FGSQ3IS0yl5YKcM" },
                             { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" },
                             { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" },
                             { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }
