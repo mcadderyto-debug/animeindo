@@ -53,7 +53,7 @@ const animeIndoData = {
         romCom: ["ranma-01", "fmt-01", "rag-01", "tomo-01", "ranma-old-01", "hori-01", "ashhfir-01"],
         highSchoolRomance: ["ashhfir-01", "polar-01", "lubtcn-01", "fmt-01"],
         protagonist: ["tr-01", "drs-01", "opm-01", "yamada-01"],
-        upcoming: ["wbu-01"]
+        upcoming: ["wbu-01", "dandadan-s3", "dandadan-movie"]
     },
 
     // 2B. UPCOMING ANIME DETAILS (release ke waqt sections.upcoming se id hata do)
@@ -70,6 +70,40 @@ const animeIndoData = {
             genres: ["Adventure", "Supernatural", "Sci-Fi", "Drama"],
             statusText: "Upcoming • Official Hindi Dub",
             description: "Ek anokhi sci-fi aur supernatural adventure kahani jisme do duniyaon ke beech khuli ek window waqt aur rishton ko badal deti hai."
+        },
+        "dandadan-s3": {
+            id: "dandadan-s3",
+            title: "Dandadan Season 3",
+            poster: "https://i.postimg.cc/jj5j4Jvy/filters-quality(95)format(webp)-(1).png",
+            logo: "",
+            releaseYear: "2027",
+            releaseDate: "July 2027",
+            dubLabel: "Official Hindi Dub",
+            dubType: "official",
+            genres: ["Supernatural", "Action", "Comedy", "Romance"],
+            statusText: "Upcoming • Official Hindi Dub",
+            noteStyle: "dark-fantasy",
+            seasonNoteTitle: "Season 3 Update",
+            seasonNoteStyle: "gold",
+            seasonNote: "Official Hindi Dub ke saath July 2027 target kiya gaya hai; final episodes aur poster updates aane par yahan sync ho jayenge.",
+            description: "Momo aur Okarun ki occult aur alien battles ka naya season — Official Hindi Dub ke saath July 2027 mein."
+        },
+        "dandadan-movie": {
+            id: "dandadan-movie",
+            title: "Dandadan: The Movie",
+            poster: "https://i.postimg.cc/Gm90MJ0W/filters-quality(95)format(webp)-(2).png",
+            logo: "",
+            releaseYear: "2028",
+            releaseDate: "2028",
+            dubLabel: "Official Hindi Dub",
+            dubType: "official",
+            genres: ["Supernatural", "Action", "Comedy", "Adventure"],
+            statusText: "Upcoming • Official Hindi Dub",
+            noteStyle: "advance",
+            seasonNoteTitle: "Movie Note",
+            seasonNoteStyle: "sci-fi",
+            seasonNote: "Big-screen theatrical / special release window 2028 ke liye planned hai.",
+            description: "Dandadan duniya ka big-screen movie event — Official Hindi Dub ke saath 2028 mein."
         }
     },
 
