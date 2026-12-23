@@ -137,7 +137,7 @@ const animeMasterDB = [
             },
             {
                 seasonName: "Season 2",
-                poster: "https://i.postimg.cc/DyZYfXHh/Anime-Ranma12-Remake-Key-Art.jpg",
+                poster: "https://i.postimg.cc/SKnftdG9/filters-quality(95)format(webp)-(1).jpg",
                 episodes: [
                     { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
@@ -155,7 +155,7 @@ const animeMasterDB = [
             },
             {
                 seasonName: "Season 3",
-                poster: "https://i.postimg.cc/DyZYfXHh/Anime-Ranma12-Remake-Key-Art.jpg",
+                poster: "https://i.postimg.cc/Kj0KbSGv/filters-quality(95)format(webp)-(3).png",
                 episodes: [
                     { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
