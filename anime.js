@@ -119,6 +119,7 @@ const animeMasterDB = [
         seasons: [
             {
                 seasonName: "Season 1",
+                poster: "https://i.postimg.cc/DyZYfXHh/Anime-Ranma12-Remake-Key-Art.jpg",
                 episodes: [
                     { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
@@ -136,6 +137,7 @@ const animeMasterDB = [
             },
             {
                 seasonName: "Season 2",
+                poster: "https://i.postimg.cc/DyZYfXHh/Anime-Ranma12-Remake-Key-Art.jpg",
                 episodes: [
                     { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
@@ -153,6 +155,7 @@ const animeMasterDB = [
             },
             {
                 seasonName: "Season 3",
+                poster: "https://i.postimg.cc/DyZYfXHh/Anime-Ranma12-Remake-Key-Art.jpg",
                 episodes: [
                     { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
@@ -465,7 +468,7 @@ const animeMasterDB = [
             },
             {
                 seasonName: "Season 2",
-                poster: "https://i.postimg.cc/fR93TZSf/filters-quality(95)format(webp).jpg",
+                poster: "https://i.postimg.cc/T3DyYG59/MV5BMTI1OTE2ZWQt-OWI0NC00ZTZh-LTgw-ZTEt-Nm-Jh-ZGVm-OWFm-OGJl-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
                 episodes: [
                     { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
                     { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
