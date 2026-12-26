@@ -660,7 +660,7 @@ const animeMasterDB = [
         dubType: "official", // official | fandub | remake
         languages: ["Hindi Official Dub", "Japanese"],
         description: "Momo Ayase aur Okarun ki occult, aliens aur supernatural battles se bhari action-comedy kahani.",
-        bgPoster: "https://i.postimg.cc/t4V7x73h/cursed-okarun-dandadan.jpg",
+        bgPoster: "https://i.postimg.cc/7Zc7FpVj/season-2.jpg",
         logo: "https://i.postimg.cc/fWB34GWq/Dan-Da-Dan-anime-(international)-logo-svg.png",
         ageRating: "U/A 16+",
         genres: ["Supernatural", "Action", "Comedy", "Romance"],
