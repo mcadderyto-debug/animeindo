@@ -207,6 +207,14 @@ const animeIndoData = {
             dubType: "fandub",
             genres: ["Romance", "Drama", "Sad", "Protagonist"]
         },
+        {
+            id: "dandadan-01",
+            title: "Dan Da Dan",
+            poster: "https://i.postimg.cc/t4V7x73h/cursed-okarun-dandadan.jpg",
+            episodes: "EP 24",
+            dubType: "official",
+            genres: ["Supernatural", "Action", "Comedy", "Romance"]
+        },
 
         // Protagonist
         { id: "tr-01", title: "Tokyo Revengers", poster: "https://i.postimg.cc/J4567YjQ/MV5BNGYz-Mj-Bh-MTMt-M2Q4YS00OGMy-LTk2ZWIt-YTg3MDk2YWIx-Nm-Vk-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "S3", dubType: "fandub", genres: ["Action", "Drama"] },
