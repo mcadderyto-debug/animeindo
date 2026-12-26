@@ -653,5 +653,57 @@ const animeMasterDB = [
                 ]
             }
         ]
+    },
+    {
+        id: "dandadan-01",
+        title: "Dan Da Dan",
+        dubType: "official", // official | fandub | remake
+        languages: ["Hindi Official Dub", "Japanese"],
+        description: "Momo Ayase aur Okarun ki occult, aliens aur supernatural battles se bhari action-comedy kahani.",
+        bgPoster: "https://i.postimg.cc/t4V7x73h/cursed-okarun-dandadan.jpg",
+        logo: "https://i.postimg.cc/fWB34GWq/Dan-Da-Dan-anime-(international)-logo-svg.png",
+        ageRating: "U/A 16+",
+        genres: ["Supernatural", "Action", "Comedy", "Romance"],
+        status: "Sub | Dub",
+        rating: "4.9",
+        votes: "35,000",
+        seasons: [
+            {
+                seasonName: "Season 1",
+                poster: "https://i.postimg.cc/ZKbrpPnF/MV5BYWFh-OWMx-NTYt-ZThi-Mi00Zm-Q5LTlm-ODkt-N2Qw-Nz-Uy-Zj-My-ZGQz-Xk-Ey-Xk-Fqc-Gc-V1-FMjpg-UX1000.jpg",
+                episodes: [
+                    { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 3, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 4, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 5, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 6, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 7, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 11, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 12, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] }
+                ]
+            },
+            {
+                seasonName: "Season 2",
+                poster: "https://i.postimg.cc/7Zc7FpVj/season-2.jpg",
+                episodes: [
+                    { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 3, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 4, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 5, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 6, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 7, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 11, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] },
+                    { epNum: 12, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }] }
+                ]
+            }
+        ]
     }
 ];
