@@ -188,7 +188,7 @@ const animeMasterDB = [
                             { quality: "480p", lang: "Hindi Official Dub", type: "mp4", url: "https://app.videas.com/share/-yT3DMrevxEJwFqISigjRDNIqnM9FGSQ3IS0yl5YKcM" },
                             { quality: "720p", lang: "Hindi Official Dub", type: "mp4", url: "" },
                             { quality: "1080p", lang: "Hindi Official Dub", type: "mp4", url: "" },
-                            { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "" }
+                            { quality: "4K", lang: "Hindi Official Dub", type: "mp4", url: "https://bysevepoin.com/e/unmvx24jo6ee" }
                         ]
                     }
                 ]
