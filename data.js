@@ -210,7 +210,7 @@ const animeIndoData = {
         {
             id: "dandadan-01",
             title: "Dan Da Dan",
-            poster: "https://i.postimg.cc/t4V7x73h/cursed-okarun-dandadan.jpg",
+            poster: "https://i.postimg.cc/7Zc7FpVj/season-2.jpg",
             episodes: "EP 24",
             dubType: "official",
             genres: ["Supernatural", "Action", "Comedy", "Romance"]
