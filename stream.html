@@ -44,6 +44,11 @@
             background-position: center;
             filter: blur(28px) brightness(0.2);
             z-index: -1;
+            transition: background-image 0.35s ease, filter 0.35s ease;
+        }
+
+        .bg-blur.special-bg {
+            filter: blur(18px) brightness(0.32) saturate(1.2);
         }
 
         /* --- PLAYER STAGE (CUSTOM + HOST EMBED) --- */
@@ -221,10 +226,36 @@
             justify-content: center;
         }
 
-        .c-btn.active-accent {
-            border-color: var(--gold);
-            color: var(--gold);
-            background: rgba(251, 191, 36, 0.12);
+        /* --- PLAYER FALLBACK SWITCHER BAR --- */
+        .player-switch-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            padding: 8px 12px;
+            background: rgba(9, 13, 24, 0.96);
+            border-bottom: 1px solid rgba(130, 170, 255, 0.16);
+        }
+
+        .p-mode-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(130, 170, 255, 0.2);
+            color: #cbd5e1;
+            border-radius: 9px;
+            padding: 7px 6px;
+            font-size: 10px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .p-mode-btn.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.22));
+            border-color: var(--cyan);
+            color: #fff;
         }
 
         /* --- SCREEN LOCK OVERLAY --- */
@@ -589,6 +620,19 @@
                 </div>
             </div>
         </div>
+
+        <!-- 2 EXTRA FALLBACK OPTIONS + ORIGINAL OPEN -->
+        <div class="player-switch-bar" id="playerSwitchBar">
+            <button type="button" class="p-mode-btn active" id="modeCustomBtn" onclick="setPlayerMode('custom')">
+                <i class="fa-solid fa-sliders"></i> Custom Player
+            </button>
+            <button type="button" class="p-mode-btn" id="modeOriginalBtn" onclick="setPlayerMode('original')">
+                <i class="fa-solid fa-window-restore"></i> Original Player
+            </button>
+            <button type="button" class="p-mode-btn" id="modeExternalBtn" onclick="openOriginalExternal()">
+                <i class="fa-solid fa-up-right-from-square"></i> Original Web
+            </button>
+        </div>
     </div>
 
     <!-- CONTENT -->
@@ -674,6 +718,7 @@
         let currentEp = null;
         let sources = [];
         let activeIdx = 0;
+        let playerMode = "custom"; // "custom" | "original"
         let speedIdx = 0;
         const speeds = [1, 1.25, 1.5, 0.75];
 
@@ -791,10 +836,34 @@
             return `${m}:${s < 10 ? "0" : ""}${s}`;
         }
 
-        function selectSource(index) {
+        function getActiveSource() {
+            return sources[activeIdx] || { quality: "1080p", lang: "Hindi", type: "embed", url: "" };
+        }
+
+        function updatePlayerModeButtons() {
+            document.getElementById("modeCustomBtn").classList.toggle("active", playerMode === "custom");
+            document.getElementById("modeOriginalBtn").classList.toggle("active", playerMode === "original");
+        }
+
+        function openOriginalExternal() {
+            const s = getActiveSource();
+            const rawUrl = (s.originalUrl || s.url || "").trim();
+            if (!rawUrl) {
+                alert("Is episode ka original link abhi add nahi hua hai.");
+                return;
+            }
+            window.open(rawUrl.replace("/preview", "/view"), "_blank");
+        }
+
+        function setPlayerMode(mode) {
+            playerMode = mode === "original" ? "original" : "custom";
+            updatePlayerModeButtons();
+            renderCurrentSource();
+        }
+
+        function renderCurrentSource() {
             if (!sources.length) return;
-            activeIdx = (index + sources.length) % sources.length;
-            const s = sources[activeIdx];
+            const s = getActiveSource();
             const lang = s.lang || "Hindi";
             const qual = s.quality || "1080p";
 
@@ -814,9 +883,38 @@
             const controls = document.getElementById("customControls");
             const emptyBox = document.getElementById("emptySourceBox");
             const modeBadge = document.getElementById("sourceModeBadge");
-            const url = (s.url || "").trim();
 
-            if (!url) {
+            const customUrl = (s.url || "").trim();
+            const originalUrl = (s.originalUrl || s.embedUrl || s.url || "").trim();
+
+            document.getElementById("openSourceBtn").onclick = openOriginalExternal;
+
+            if (playerMode === "original") {
+                video.pause();
+                video.removeAttribute("src");
+                video.style.display = "none";
+                controls.classList.remove("active");
+
+                if (!originalUrl) {
+                    iframe.src = "about:blank";
+                    iframe.style.display = "none";
+                    stage.classList.remove("embed-mode");
+                    modeBadge.innerText = `ORIGINAL • UNAVAILABLE`;
+                    document.getElementById("emptySourceMsg").innerText = "Is episode ka original player link abhi add nahi hua hai.";
+                    emptyBox.classList.add("show");
+                    return;
+                }
+
+                emptyBox.classList.remove("show");
+                stage.classList.add("embed-mode");
+                iframe.style.display = "block";
+                modeBadge.innerText = `ORIGINAL PLAYER • ${qual}`;
+                iframe.src = normalizeUrl(originalUrl);
+                return;
+            }
+
+            // Default: Custom Player mode
+            if (!customUrl) {
                 video.pause();
                 iframe.src = "about:blank";
                 iframe.style.display = "none";
@@ -824,14 +922,13 @@
                 controls.classList.remove("active");
                 stage.classList.remove("embed-mode");
                 modeBadge.innerText = `${qual} • UNAVAILABLE`;
-                document.getElementById("emptySourceMsg").innerText = `${qual} ka video link abhi add nahi hua hai.`;
+                document.getElementById("emptySourceMsg").innerText = `${qual} ka video link abhi add nahi hua hai. Niche Original Player try karein.`;
                 emptyBox.classList.add("show");
-                document.getElementById("openSourceBtn").onclick = () => alert("Is quality ka link abhi add nahi hua hai.");
                 return;
             }
 
             emptyBox.classList.remove("show");
-            const isVideoFile = s.type === "mp4" || /\.(mp4|webm|m3u8|mkv)(\?.*)?$/i.test(url);
+            const isVideoFile = s.type === "mp4" || /\.(mp4|webm|m3u8|mkv)(\?.*)?$/i.test(customUrl);
 
             if (isVideoFile) {
                 iframe.src = "about:blank";
@@ -840,10 +937,9 @@
                 stage.classList.remove("embed-mode");
                 controls.classList.add("active");
                 modeBadge.innerText = `CUSTOM PLAYER • ${qual}`;
-                video.src = url;
+                video.src = customUrl;
                 video.playbackRate = speeds[speedIdx];
                 document.getElementById("playPauseIcon").className = "fa-solid fa-play";
-                document.getElementById("openSourceBtn").onclick = () => window.open(url, "_blank");
             } else {
                 video.pause();
                 video.removeAttribute("src");
@@ -852,9 +948,14 @@
                 stage.classList.add("embed-mode");
                 iframe.style.display = "block";
                 modeBadge.innerText = `HOST EMBED • ${qual}`;
-                iframe.src = normalizeUrl(url);
-                document.getElementById("openSourceBtn").onclick = () => window.open(url.replace("/preview", "/view"), "_blank");
+                iframe.src = normalizeUrl(customUrl);
             }
+        }
+
+        function selectSource(index) {
+            if (!sources.length) return;
+            activeIdx = (index + sources.length) % sources.length;
+            renderCurrentSource();
         }
 
         function setupDirectPlayerEvents() {
@@ -981,6 +1082,20 @@
             return null;
         }
 
+        function applyEpisodeBackground(ep, animeObj) {
+            const bgEl = document.getElementById("blurBG");
+            const specialBg = ((ep && (ep.specialBg || ep.bgPoster)) || "").trim();
+
+            if (specialBg) {
+                bgEl.style.backgroundImage = `url('${specialBg}')`;
+                bgEl.classList.add("special-bg");
+            } else {
+                const normalBg = (ep && ep.thumb) || (animeObj && animeObj.bgPoster) || FALLBACK_IMG;
+                bgEl.style.backgroundImage = `url('${normalBg}')`;
+                bgEl.classList.remove("special-bg");
+            }
+        }
+
         function init() {
             anime = (typeof animeMasterDB !== "undefined") ? animeMasterDB.find(x => x.id === aId) : null;
             const resolved = anime ? resolveSeasonAndEpisode(anime) : null;
@@ -1010,7 +1125,7 @@
             else if (kind === "special") kickerText = isNaN(Number(currentEp.epNum)) ? `SPECIAL • ${currentEp.epNum}` : `SPECIAL EPISODE ${currentEp.epNum}`;
 
             document.title = `${anime.title} — ${epHeadingTitle}`;
-            document.getElementById("blurBG").style.backgroundImage = `url('${currentEp.thumb || anime.bgPoster || FALLBACK_IMG}')`;
+            applyEpisodeBackground(currentEp, anime);
             document.getElementById("dispAnime").innerText = anime.title;
             document.getElementById("dispEpNum").innerText = kickerText;
             document.getElementById("dispSeasonTag").innerText = `${sCode} • ${currentSeasonName}`;
@@ -1058,6 +1173,8 @@
             });
 
             const firstWithUrl = sources.findIndex(s => s && (s.url || "").trim() !== "");
+            playerMode = "custom";
+            updatePlayerModeButtons();
             selectSource(firstWithUrl !== -1 ? firstWithUrl : 0);
 
             const curSeasonEps = (anime.seasons[currentSeasonIdx] && anime.seasons[currentSeasonIdx].episodes) || [];
@@ -1098,4 +1215,4 @@
         window.addEventListener("DOMContentLoaded", init);
     </script>
 </body>
-            </html>
+</html>
