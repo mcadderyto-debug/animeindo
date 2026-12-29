@@ -655,6 +655,128 @@ const animeMasterDB = [
         ]
     },
     {
+    id: "dxd-01",
+    title: "High School DxD",
+    dubType: "fandub",
+    languages: ["Hindi Fan Dub"],
+    description: "Issei Hyoudou ek normal high school student se Occult Research Club ka devil ban jata hai aur Rias Gremory ke saath supernatural battles mein utarta hai.",
+    bgPoster: "https://i.postimg.cc/bJxXsLQn/MV5BODVh-MWE1Njct-Yjcw-MC00Mz-Qw-LWI5Yz-It-MTcy-MTNi-Nm-E5MTFj-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    logo: "https://i.postimg.cc/KzrVZjbh/High-School-Dx-D-logo.webp",
+    ageRating: "A 18+",
+    genres: ["Action", "Comedy", "Supernatural", "Ecchi"],
+    status: "Fan Dub",
+    rating: "4.7",
+    votes: "0",
+    seasons: [
+        {
+            seasonName: "Season 1",
+            poster: "https://i.postimg.cc/bJxXsLQn/MV5BODVh-MWE1Njct-Yjcw-MC00Mz-Qw-LWI5Yz-It-MTcy-MTNi-Nm-E5MTFj-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+            episodes: [
+                { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 3, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 4, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 5, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 6, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 7, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 11, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 12, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] }
+            ]
+        },
+        {
+            seasonName: "Season 2",
+            poster: "https://i.postimg.cc/Wp7LVWNB/c4d0b1543be31f57494ab3a34ca4279c.jpg",
+            episodes: [
+                { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 3, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 4, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 5, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 6, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 7, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 11, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 12, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] }
+            ]
+        },
+        {
+            seasonName: "Season 3",
+            poster: "https://i.postimg.cc/m2dvzPF5/season-3.jpg",
+            episodes: [
+                { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 3, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 4, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 5, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 6, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 7, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 11, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 12, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] }
+            ]
+        },
+        {
+            seasonName: "Season 4",
+            poster: "https://i.postimg.cc/526ZwfB8/71bdwim-Fqh-L-AC-UF1000-1000-QL80.jpg",
+            episodes: [
+                { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 3, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 4, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 5, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 6, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 7, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 11, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 12, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] }
+            ]
+        }
+    ]
+},
+{
+    id: "shikimori-01",
+    title: "Shikimori's Not Just a Cutie",
+    dubType: "fandub",
+    languages: ["Hindi Fan Dub"],
+    description: "Izumi ko har waqt bad-luck aati rehti hai, par uski girlfriend Micchon Shikimori har mushkil mein cool aur protective mode mein aa jaati hai.",
+    bgPoster: "https://i.postimg.cc/RZ6DWXmQ/MV5BYz-M0MGRl-Mz-Et-MWIw-Ni00Zj-Az-LWIz-ODIt-MDNl-Nm-M0MGU4MTY5Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    logo: "https://i.postimg.cc/mr7pwktW/sknursxq-ZAZq-DJ7Xn-AEel-Y9y-RSQ.png",
+    ageRating: "U/A 13+",
+    genres: ["Romance", "Rom-Com", "High School", "Slice of Life"],
+    status: "Fan Dub",
+    rating: "4.7",
+    votes: "0",
+    seasons: [
+        {
+            seasonName: "Season 1",
+            poster: "https://i.postimg.cc/RZ6DWXmQ/MV5BYz-M0MGRl-Mz-Et-MWIw-Ni00Zj-Az-LWIz-ODIt-MDNl-Nm-M0MGU4MTY5Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+            episodes: [
+                { epNum: 1, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 2, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 3, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 4, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 5, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 6, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 7, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 8, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 9, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 10, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 11, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] },
+                { epNum: 12, title: "", thumb: "", sources: [{ quality: "480p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "720p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "1080p", lang: "Hindi Fan Dub", type: "mp4", url: "" }, { quality: "4K", lang: "Hindi Fan Dub", type: "mp4", url: "" }] }
+              ]
+           }
+       ]
+    },
+    {
         id: "dandadan-01",
         title: "Dan Da Dan",
         dubType: "official", // official | fandub | remake
