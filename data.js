@@ -215,6 +215,22 @@ const animeIndoData = {
             dubType: "official",
             genres: ["Supernatural", "Action", "Comedy", "Romance"]
         },
+        {
+    id: "dxd-01",
+    title: "High School DxD",
+    poster: "https://i.postimg.cc/bJxXsLQn/MV5BODVh-MWE1Njct-Yjcw-MC00Mz-Qw-LWI5Yz-It-MTcy-MTNi-Nm-E5MTFj-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    episodes: "S1–S4 • 48 EPs",
+    dubType: "fandub",
+    genres: ["Action", "Comedy", "Supernatural", "Ecchi"]
+},
+{
+    id: "shikimori-01",
+    title: "Shikimori's Not Just a Cutie",
+    poster: "https://i.postimg.cc/RZ6DWXmQ/MV5BYz-M0MGRl-Mz-Et-MWIw-Ni00Zj-Az-LWIz-ODIt-MDNl-Nm-M0MGU4MTY5Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+    episodes: "EP 12",
+    dubType: "fandub",
+    genres: ["Romance", "Rom-Com", "High School", "Slice of Life"]
+},
 
         // Protagonist
         { id: "tr-01", title: "Tokyo Revengers", poster: "https://i.postimg.cc/J4567YjQ/MV5BNGYz-Mj-Bh-MTMt-M2Q4YS00OGMy-LTk2ZWIt-YTg3MDk2YWIx-Nm-Vk-Xk-Ey-Xk-Fqc-Gc-V1.jpg", episodes: "S3", dubType: "fandub", genres: ["Action", "Drama"] },
